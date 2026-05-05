@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موهبة والصحة · ينبع</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --p:#5b2d8e;--p2:#7b3fb5;--p3:#9b5fd4;--pl:#f0e8fa;--pp:#faf5ff;
+  --g:#c8860a;--g2:#e6a020;--gl:#fff8e6;
+  --dark:#2a1545;--border:#e8dff5;--tx:#1a0f2e;--tx2:#5a4070;
+}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--pp);color:var(--tx);font-size:14px;min-height:100vh;}
+
+/* NAV */
+nav{background:var(--p);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;}
+.logo-icon{width:38px;height:38px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.logo-text .main{font-size:15px;font-weight:700;display:block;}
+.logo-text .sub{font-size:10px;opacity:0.8;display:block;}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{background:rgba(255,255,255,0.15);color:white;padding:7px 16px;border-radius:20px;font-size:13px;text-decoration:none;transition:background 0.2s;}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,0.35);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--p) 55%,var(--p2) 100%);padding:38px 20px 30px;text-align:center;color:white;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:5px 16px;font-size:12px;margin-bottom:14px;}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:12px;line-height:1.5;}
+.accent{color:var(--g2);}
+.hero p{font-size:13px;opacity:0.9;max-width:520px;margin:0 auto 22px;line-height:2.1;}
+.mission-box{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:18px 24px;max-width:580px;margin:0 auto;}
+.mission-title{font-size:13px;color:var(--g2);font-weight:600;margin-bottom:10px;}
+.mission-box p{font-size:13px;line-height:2.1;opacity:0.95;}
+.equation{background:rgba(200,134,10,0.2);border:1px solid rgba(200,134,10,0.35);border-radius:10px;padding:9px 14px;margin-top:12px;font-size:12px;color:#ffd580;line-height:1.8;}
+
+/* STATS */
+.stats-strip{display:flex;justify-content:space-around;background:var(--dark);padding:14px 10px;}
+.stat{text-align:center;color:white;}
+.stat .num{font-size:20px;font-weight:700;color:var(--g2);}
+.stat .lbl{font-size:10px;opacity:0.7;margin-top:2px;}
+
+/* SECTIONS */
+.container{max-width:760px;margin:0 auto;padding:22px 16px;}
+.sec-title{font-size:18px;font-weight:700;color:var(--p);border-right:4px solid var(--g2);padding-right:12px;margin-bottom:18px;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;}
+.card{background:white;border-radius:14px;padding:18px 16px;border:0.5px solid var(--border);text-align:center;}
+.card .icon{font-size:26px;margin-bottom:10px;}
+.card h3{font-size:13px;font-weight:600;color:var(--p);margin-bottom:6px;}
+.card p{font-size:12px;color:var(--tx2);line-height:1.7;}
+
+/* VIDEO */
+.video-section{background:white;border-radius:16px;padding:18px;border:0.5px solid var(--border);margin-bottom:24px;}
+.video-section h3{font-size:14px;font-weight:600;color:var(--p);margin-bottom:4px;}
+.video-section .vdesc{font-size:12px;color:var(--tx2);margin-bottom:12px;line-height:1.7;}
+.vid-frame{position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;}
+.vid-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+
+/* TIPS */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:28px;}
+.tip{background:white;border-radius:12px;padding:14px 12px;border-right:4px solid var(--p3);text-align:center;}
+.tip .ti{font-size:22px;margin-bottom:6px;}
+.tip h4{font-size:12px;font-weight:600;color:var(--p);margin-bottom:4px;}
+.tip p{font-size:11px;color:var(--tx2);line-height:1.6;}
+
+/* MAWHIBA INFO */
+.mawhiba-info{background:white;border-radius:16px;padding:22px;border:0.5px solid var(--border);margin-bottom:24px;}
+.mh{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.mlogo{width:52px;height:52px;background:var(--p);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mawhiba-info p{font-size:12px;color:var(--tx2);line-height:2;}
+.values-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.val-badge{background:var(--pl);color:var(--p);font-size:11px;padding:4px 12px;border-radius:20px;font-weight:600;}
+
+/* ACHIEVEMENTS */
+.ach-hero{background:linear-gradient(135deg,var(--dark),var(--p));padding:30px 20px 24px;text-align:center;color:white;}
+.ach-hero h1{font-size:22px;font-weight:700;margin-bottom:8px;}
+.ach-hero p{font-size:13px;opacity:0.87;line-height:2;}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.ach-card{background:white;border-radius:16px;overflow:hidden;border:0.5px solid var(--border);}
+.ach-img-wrap{width:100%;height:160px;overflow:hidden;background:var(--pl);}
+.ach-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.ach-img-placeholder{width:100%;height:160px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:42px;}
+.ach-body{padding:14px;}
+.badge{display:inline-block;font-size:10px;padding:3px 10px;border-radius:20px;margin-bottom:8px;font-weight:600;}
+.bp{background:var(--pl);color:var(--p);}
+.bg{background:var(--gl);color:var(--g);}
+.bq{background:#e8f5e9;color:#2e7d32;}
+.ach-body h4{font-size:13px;font-weight:600;margin-bottom:5px;color:var(--tx);}
+.ach-body p{font-size:11px;color:var(--tx2);line-height:1.7;}
+
+/* ABOUT */
+.about-hero{background:linear-gradient(135deg,var(--dark),var(--p));padding:32px 20px;text-align:center;color:white;}
+.avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;border:2px solid rgba(255,255,255,0.35);}
+.about-hero h2{font-size:20px;font-weight:700;margin-bottom:5px;}
+.about-hero p{font-size:12px;opacity:0.82;}
+.quote{background:var(--pl);border-radius:14px;padding:20px 24px;border-right:4px solid var(--p);margin-bottom:22px;text-align:center;}
+.quote p{font-size:13px;color:var(--p);line-height:2.3;font-style:italic;}
+.quote .qa{font-size:11px;color:var(--p2);font-weight:600;margin-top:10px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+.about-card{background:white;border-radius:14px;padding:16px;border:0.5px solid var(--border);}
+.about-card h4{font-size:12px;font-weight:600;color:var(--p);margin-bottom:10px;}
+.about-card ul{padding-right:14px;}
+.about-card ul li{font-size:11px;color:var(--tx2);line-height:2.1;}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,0.75);text-align:center;padding:16px;font-size:11px;margin-top:30px;}
+footer span{color:var(--g2);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5b2d8e"/><path d="M20 7C13 7 8 13 8 19C8 26 14 32 20 36C26 32 32 26 32 19C32 13 27 7 20 7Z" fill="#c8860a"/><circle cx="20" cy="18" r="5" fill="white"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="main">موهبة</span>
+      <span class="sub">مؤسسة الملك عبدالعزيز للموهبة والإبداع</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="active">الرئيسية</a>
+    <a href="achievements.html">الإنجازات</a>
+    <a href="about.html">عني</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✨ برنامج الصحة في المدارس · ينبع</div>
+  <h1>حين تلتقي الموهبة<br>بـ <span class="accent">نبض الصحة</span></h1>
+  <p>في كل عقل موهوب بذرة تنتظر الرعاية،<br>وفي كل بيئة صحية تربةٌ خصبة للإبداع أن يزهر.</p>
+  <div class="mission-box">
+    <div class="mission-title">✦ رسالتنا</div>
+    <p>بذرة الموهبة لا تنمو ولا تزهر<br>إلا في بيئة صحية آمنة تحتضن العقل وتغذي الروح</p>
+    <div class="equation">العقل + غذاء صحي + عادات صحية = إنتاج يبقى لا استهلاك يفنى</div>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat"><div class="num">٩+</div><div class="lbl">طالبة موهوبة</div></div>
+  <div class="stat"><div class="num">٥٤٠٠٠+</div><div class="lbl">رعتهم موهبة</div></div>
+  <div class="stat"><div class="num">٤٠٠+</div><div class="lbl">ميدالية دولية</div></div>
+  <div class="stat"><div class="num">٢٠٣٠</div><div class="lbl">رؤية المملكة</div></div>
+</div>
+
+<div class="container">
+
+  <!-- Mawhiba Info -->
+  <div class="mawhiba-info">
+    <div class="mh">
+      <div class="mlogo">
+        <svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#7b3fb5"/><path d="M20 6C13 6 8 12 8 18C8 26 14 31 20 36C26 31 32 26 32 18C32 12 27 6 20 6Z" fill="#c8860a" opacity="0.9"/><circle cx="20" cy="18" r="6" fill="white"/></svg>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:700;color:var(--p);">مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع</div>
+        <div style="font-size:11px;color:var(--tx2);">مؤسسة وقفية غير ربحية · كيان من مؤسسة الملك عبدالله الإنسانية</div>
+      </div>
+    </div>
+    <p>موهبة ليست مجرد برنامج — هي حلمٌ وطني يكتشف في كل طالبة نجمةً تنتظر أن تضيء. تهدف إلى اكتشاف ورعاية الموهوبين والمبدعين في المجالات العلمية، رسالتها: إيجاد بيئة محفزة تعزز الشغف بالعلوم والمعرفة لبناء قادة المستقبل وخدمة الإنسانية. وذلك تحقيقاً لمستهدفات رؤية ٢٠٣٠.</p>
+    <div class="values-row">
+      <span class="val-badge">الشغف</span>
+      <span class="val-badge">التميز</span>
+      <span class="val-badge">الإبداع</span>
+      <span class="val-badge">التعاون</span>
+      <span class="val-badge">الثقة</span>
+    </div>
+  </div>
+
+  <!-- Health & Talent -->
+  <div class="sec-title">حين يُغذّى العقل الموهوب</div>
+  <div class="cards" style="margin-bottom:24px;">
+    <div class="card"><div class="icon">🧠</div><h3>دماغٌ بلا حدود</h3><p>العقل السليم هو بوابة الإبداع. الغذاء الصحي يشعل جذوة التفكير ويرفع سقف الإلهام</p></div>
+    <div class="card"><div class="icon">🥗</div><h3>وقود العباقرة</h3><p>ما تأكله يشكّل ما تفكر فيه. الأوميغا 3 والبروتين تبني أدمغة تصنع المعجزات</p></div>
+    <div class="card"><div class="icon">⚡</div><h3>جسدٌ نشط عقلٌ متقد</h3><p>الحركة تُضخّ الحياة في الدماغ وتفتح أبواباً من الإبداع لم تكن تعلم أنها موجودة</p></div>
+    <div class="card"><div class="icon">😴</div><h3>في الهدوء تُصنع الأفكار</h3><p>النوم الجيد يُرتّب أفكارك ويُجدد طاقتك ليستيقظ عبقريك في الصباح</p></div>
+  </div>
+
+  <!-- Video -->
+  <div class="video-section">
+    <h3>🎬 هل تعرف ما يحدث لعقلك كل يوم؟</h3>
+    <p class="vdesc">فيديو يكشف عن أسرار الدماغ وكيف تؤثر عاداتك اليومية على موهبتك وتفكيرك</p>
+    <div class="vid-frame">
+      <iframe src="https://www.youtube.com/embed/cqIKtymgMiM" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="sec-title">عادات تصنع الفارق</div>
+  <div class="tips">
+    <div class="tip"><div class="ti">💧</div><h4>اشرب الحياة</h4><p>الماء يُحرّك عقلك قبل أن يُحرّك جسدك — ٨ أكواب تصنع يوماً مختلفاً</p></div>
+    <div class="tip"><div class="ti">📵</div><h4>أغلق الشاشة</h4><p>ساعة بلا هاتف قبل النوم تُعيد توصيل دماغك بأحلامه</p></div>
+    <div class="tip"><div class="ti">🫁</div><h4>تنفّس.. وابدأ</h4><p>ثلاثة أنفاس عميقة تُزيل الضباب وتُعيد التركيز من الصفر</p></div>
+    <div class="tip"><div class="ti">🎯</div><h4>هدفٌ واحد يكفي</h4><p>الموهوب الحقيقي لا يركض في كل اتجاه — يختار ويُتقن</p></div>
+  </div>
+
+</div>
+
+<footer>
+  © 1447 هـ · برنامج الصحة في المدارس · <span>مؤسسة موهبة</span> · محافظة ينبع · إعداد: أ. سهى سالم الحبيشي
+</footer>
+
+</body>
+</html>

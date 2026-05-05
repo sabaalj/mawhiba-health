@@ -1,0 +1,12 @@
+{
+  "name": "mawhiba-health-school",
+  "version": "1.0.0",
+  "description": "موقع برنامج الصحة في المدارس - إعداد أ. سهى سالم الحبيشي",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
