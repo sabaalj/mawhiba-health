@@ -7,201 +7,774 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --p:#5b2d8e;--p2:#7b3fb5;--p3:#9b5fd4;--pl:#f0e8fa;--pp:#faf5ff;
-  --g:#c8860a;--g2:#e6a020;--gl:#fff8e6;
-  --dark:#2a1545;--border:#e8dff5;--tx:#1a0f2e;--tx2:#5a4070;
+  --p:#5b2d8e;--p2:#7b3fb5;--p3:#9b5fd4;--p4:#c4a0e8;--pl:#f0e8fa;--pp:#faf5ff;
+  --g:#c8860a;--g2:#e6a020;--g3:#f5c842;--gl:#fff8e6;
+  --dark:#2a1545;--darker:#180d2e;
+  --border:#e8dff5;--tx:#1a0f2e;--tx2:#5a4070;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:var(--pl);
+  --color-background-tertiary:var(--pp);
+  --color-text-primary:var(--tx);
+  --color-text-secondary:var(--tx2);
+  --color-border-secondary:var(--border);
+  --color-border-tertiary:var(--border);
 }
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--pp);color:var(--tx);font-size:14px;min-height:100vh;}
-
-/* NAV */
-nav{background:var(--p);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-.logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;}
-.logo-icon{width:38px;height:38px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;}
-.logo-text .main{font-size:15px;font-weight:700;display:block;}
-.logo-text .sub{font-size:10px;opacity:0.8;display:block;}
-.nav-links{display:flex;gap:6px;}
-.nav-links a{background:rgba(255,255,255,0.15);color:white;padding:7px 16px;border-radius:20px;font-size:13px;text-decoration:none;transition:background 0.2s;}
-.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,0.35);}
-
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--p) 55%,var(--p2) 100%);padding:38px 20px 30px;text-align:center;color:white;}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:5px 16px;font-size:12px;margin-bottom:14px;}
-.hero h1{font-size:26px;font-weight:700;margin-bottom:12px;line-height:1.5;}
-.accent{color:var(--g2);}
-.hero p{font-size:13px;opacity:0.9;max-width:520px;margin:0 auto 22px;line-height:2.1;}
-.mission-box{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:18px 24px;max-width:580px;margin:0 auto;}
-.mission-title{font-size:13px;color:var(--g2);font-weight:600;margin-bottom:10px;}
-.mission-box p{font-size:13px;line-height:2.1;opacity:0.95;}
-.equation{background:rgba(200,134,10,0.2);border:1px solid rgba(200,134,10,0.35);border-radius:10px;padding:9px 14px;margin-top:12px;font-size:12px;color:#ffd580;line-height:1.8;}
-
-/* STATS */
-.stats-strip{display:flex;justify-content:space-around;background:var(--dark);padding:14px 10px;}
-.stat{text-align:center;color:white;}
-.stat .num{font-size:20px;font-weight:700;color:var(--g2);}
-.stat .lbl{font-size:10px;opacity:0.7;margin-top:2px;}
-
-/* SECTIONS */
-.container{max-width:760px;margin:0 auto;padding:22px 16px;}
-.sec-title{font-size:18px;font-weight:700;color:var(--p);border-right:4px solid var(--g2);padding-right:12px;margin-bottom:18px;}
-
-/* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;}
-.card{background:white;border-radius:14px;padding:18px 16px;border:0.5px solid var(--border);text-align:center;}
-.card .icon{font-size:26px;margin-bottom:10px;}
-.card h3{font-size:13px;font-weight:600;color:var(--p);margin-bottom:6px;}
-.card p{font-size:12px;color:var(--tx2);line-height:1.7;}
-
-/* VIDEO */
-.video-section{background:white;border-radius:16px;padding:18px;border:0.5px solid var(--border);margin-bottom:24px;}
-.video-section h3{font-size:14px;font-weight:600;color:var(--p);margin-bottom:4px;}
-.video-section .vdesc{font-size:12px;color:var(--tx2);margin-bottom:12px;line-height:1.7;}
-.vid-frame{position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--pp);color:var(--tx);font-size:15px;overflow-x:hidden;}
+nav{background:rgba(42,21,69,0.95);backdrop-filter:blur(12px);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,0.08);}
+.logo{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;}
+.logo-icon{width:40px;height:40px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-text .main{font-size:16px;font-weight:700;display:block;}
+.logo-text .sub{font-size:10px;opacity:0.65;display:block;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,0.8);padding:8px 18px;border-radius:24px;font-size:13px;text-decoration:none;transition:all 0.2s;}
+.nav-links a:hover{background:rgba(255,255,255,0.12);color:white;}
+.nav-links a.active{background:var(--p3);color:white;}
+.hero{background:linear-gradient(145deg,var(--darker) 0%,#3d1a6e 45%,#5b2d8e 75%,#7a3aaa 100%);padding:70px 24px 60px;text-align:center;color:white;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero>*{position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:30px;padding:6px 20px;font-size:12px;margin-bottom:20px;backdrop-filter:blur(6px);}
+.hero h1{font-size:42px;font-weight:800;margin-bottom:14px;line-height:1.25;letter-spacing:-0.5px;}
+.accent{color:var(--g3);}
+.hero .sub-heading{font-size:16px;opacity:0.82;max-width:540px;margin:0 auto 32px;line-height:2;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--g2);color:var(--darker);padding:13px 28px;border-radius:30px;font-size:14px;font-weight:700;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;display:inline-block;}
+.btn-primary:hover{background:var(--g3);transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.25);padding:13px 28px;border-radius:30px;font-size:14px;text-decoration:none;transition:all 0.2s;cursor:pointer;display:inline-block;}
+.btn-ghost:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);}
+.floating-shapes{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.shape{position:absolute;border-radius:50%;opacity:0.06;}
+.shape1{width:300px;height:300px;background:var(--g2);top:-100px;left:-80px;}
+.shape2{width:200px;height:200px;background:white;bottom:-60px;right:-50px;}
+.shape3{width:120px;height:120px;background:var(--p3);top:40%;right:8%;}
+.stats-strip{display:flex;justify-content:center;background:var(--dark);flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;max-width:220px;text-align:center;color:white;padding:18px 10px;border-left:1px solid rgba(255,255,255,0.06);}
+.stat .num{font-size:26px;font-weight:800;color:var(--g2);display:block;}
+.stat .lbl{font-size:11px;opacity:0.6;display:block;margin-top:2px;}
+.section{padding:52px 24px;max-width:860px;margin:0 auto;}
+.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.sec-tag{background:var(--pl);color:var(--p2);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+.sec-title{font-size:24px;font-weight:800;color:var(--tx);}
+.mawhiba-banner{background:linear-gradient(135deg,var(--dark),var(--p));border-radius:24px;padding:28px 30px;color:white;display:flex;align-items:flex-start;gap:20px;margin-bottom:16px;}
+.mlogo-big{width:64px;height:64px;background:rgba(255,255,255,0.15);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(255,255,255,0.2);}
+.mawhiba-banner h3{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--g3);}
+.mawhiba-banner p{font-size:12px;opacity:0.87;line-height:2;}
+.val-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.val-chip{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);font-size:11px;padding:4px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.15);}
+.health-grid,.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;}
+.h-card,.tip{background:white;border-radius:20px;padding:24px 18px;border:1px solid var(--border);text-align:center;transition:all 0.25s;position:relative;overflow:hidden;}
+.h-card::before{content:'';position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,var(--p),var(--p3));}
+.h-card:hover,.tip:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(91,45,142,0.12);}
+.h-card .icon{font-size:32px;margin-bottom:14px;display:block;}
+.h-card h3,.tip h4{font-size:13px;font-weight:700;color:var(--p);margin-bottom:8px;}
+.h-card p,.tip p{font-size:12px;color:var(--tx2);line-height:1.75;}
+.tip{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.tip .ti{width:52px;height:52px;border-radius:16px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:24px;}
+.video-wrap{background:white;border-radius:24px;padding:22px;border:1px solid var(--border);}
+.video-wrap .vid-title{font-size:15px;font-weight:700;color:var(--p);margin-bottom:4px;}
+.video-wrap .vid-desc{font-size:12px;color:var(--tx2);margin-bottom:14px;line-height:1.8;}
+.vid-frame{position:relative;padding-bottom:56.25%;height:0;border-radius:16px;overflow:hidden;}
 .vid-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
-
-/* TIPS */
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:28px;}
-.tip{background:white;border-radius:12px;padding:14px 12px;border-right:4px solid var(--p3);text-align:center;}
-.tip .ti{font-size:22px;margin-bottom:6px;}
-.tip h4{font-size:12px;font-weight:600;color:var(--p);margin-bottom:4px;}
-.tip p{font-size:11px;color:var(--tx2);line-height:1.6;}
-
-/* MAWHIBA INFO */
-.mawhiba-info{background:white;border-radius:16px;padding:22px;border:0.5px solid var(--border);margin-bottom:24px;}
-.mh{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
-.mlogo{width:52px;height:52px;background:var(--p);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.mawhiba-info p{font-size:12px;color:var(--tx2);line-height:2;}
-.values-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
-.val-badge{background:var(--pl);color:var(--p);font-size:11px;padding:4px 12px;border-radius:20px;font-weight:600;}
-
-/* ACHIEVEMENTS */
-.ach-hero{background:linear-gradient(135deg,var(--dark),var(--p));padding:30px 20px 24px;text-align:center;color:white;}
-.ach-hero h1{font-size:22px;font-weight:700;margin-bottom:8px;}
-.ach-hero p{font-size:13px;opacity:0.87;line-height:2;}
-.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
-.ach-card{background:white;border-radius:16px;overflow:hidden;border:0.5px solid var(--border);}
-.ach-img-wrap{width:100%;height:160px;overflow:hidden;background:var(--pl);}
-.ach-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
-.ach-img-placeholder{width:100%;height:160px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:42px;}
-.ach-body{padding:14px;}
-.badge{display:inline-block;font-size:10px;padding:3px 10px;border-radius:20px;margin-bottom:8px;font-weight:600;}
-.bp{background:var(--pl);color:var(--p);}
-.bg{background:var(--gl);color:var(--g);}
-.bq{background:#e8f5e9;color:#2e7d32;}
-.ach-body h4{font-size:13px;font-weight:600;margin-bottom:5px;color:var(--tx);}
-.ach-body p{font-size:11px;color:var(--tx2);line-height:1.7;}
-
-/* ABOUT */
-.about-hero{background:linear-gradient(135deg,var(--dark),var(--p));padding:32px 20px;text-align:center;color:white;}
-.avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;border:2px solid rgba(255,255,255,0.35);}
-.about-hero h2{font-size:20px;font-weight:700;margin-bottom:5px;}
-.about-hero p{font-size:12px;opacity:0.82;}
-.quote{background:var(--pl);border-radius:14px;padding:20px 24px;border-right:4px solid var(--p);margin-bottom:22px;text-align:center;}
-.quote p{font-size:13px;color:var(--p);line-height:2.3;font-style:italic;}
-.quote .qa{font-size:11px;color:var(--p2);font-weight:600;margin-top:10px;}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
-.about-card{background:white;border-radius:14px;padding:16px;border:0.5px solid var(--border);}
-.about-card h4{font-size:12px;font-weight:600;color:var(--p);margin-bottom:10px;}
-.about-card ul{padding-right:14px;}
-.about-card ul li{font-size:11px;color:var(--tx2);line-height:2.1;}
-
-/* FOOTER */
-footer{background:var(--dark);color:rgba(255,255,255,0.75);text-align:center;padding:16px;font-size:11px;margin-top:30px;}
+.games-home-wrap{background:white;border-radius:24px;border:1px solid var(--border);overflow:hidden;box-shadow:0 12px 32px rgba(91,45,142,0.07);}
+.quiz-section{background:linear-gradient(135deg,var(--darker) 0%,#3a1870 100%);padding:52px 24px;position:relative;overflow:hidden;}
+.quiz-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(230,160,32,0.08) 0%,transparent 60%),radial-gradient(circle at 80% 20%,rgba(155,95,212,0.12) 0%,transparent 50%);}
+.quiz-inner{max-width:700px;margin:0 auto;position:relative;z-index:1;}
+.quiz-header{text-align:center;margin-bottom:36px;}
+.quiz-header .qtag{display:inline-block;background:rgba(245,200,66,0.15);color:var(--g3);font-size:11px;font-weight:700;padding:5px 18px;border-radius:20px;border:1px solid rgba(245,200,66,0.25);margin-bottom:14px;}
+.quiz-header h2{font-size:30px;font-weight:800;color:white;margin-bottom:10px;}
+.quiz-header p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.8;}
+.quiz-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:32px;backdrop-filter:blur(10px);}
+.quiz-progress{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.quiz-progress .q-num{font-size:12px;color:rgba(255,255,255,0.5);white-space:nowrap;}
+.progress-bar{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;}
+.progress-fill{height:100%;background:var(--g2);border-radius:2px;transition:width 0.4s ease;}
+.quiz-question{font-size:20px;font-weight:700;color:white;margin-bottom:24px;line-height:1.5;text-align:center;}
+.quiz-emoji{font-size:48px;display:block;text-align:center;margin-bottom:16px;}
+.quiz-options{display:grid;gap:10px;}
+.q-opt{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:14px 20px;color:rgba(255,255,255,0.9);font-size:14px;cursor:pointer;text-align:right;transition:all 0.2s;display:flex;align-items:center;gap:12px;}
+.q-opt:hover{background:rgba(255,255,255,0.14);border-color:var(--p4);transform:translateX(-3px);}
+.q-opt.correct{background:rgba(34,197,94,0.25);border-color:#4ade80;color:#86efac;}
+.q-opt .opt-icon{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.quiz-result{text-align:center;padding:20px 0;display:none;}
+.result-emoji{font-size:64px;display:block;margin-bottom:16px;}
+.result-title{font-size:24px;font-weight:800;color:var(--g3);margin-bottom:8px;}
+.result-desc{font-size:14px;color:rgba(255,255,255,0.75);line-height:2;margin-bottom:20px;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+.quiz-next{background:var(--g2);color:var(--darker);padding:12px 28px;border-radius:24px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;opacity:0;pointer-events:none;}
+.quiz-next.show{opacity:1;pointer-events:all;}
+.quiz-restart{background:rgba(255,255,255,0.1);color:white;padding:12px 24px;border-radius:24px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s;display:none;}
+.quiz-restart.show{display:inline-block;}
+.score-dots{display:flex;gap:8px;}
+.s-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);transition:background 0.3s;}
+.s-dot.done-correct{background:#4ade80;}
+.about-teaser{background:white;border-radius:24px;padding:32px;border:1px solid var(--border);display:flex;align-items:center;gap:24px;}
+.about-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p3));display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;}
+.about-teaser h3{font-size:18px;font-weight:700;color:var(--tx);margin-bottom:6px;}
+.about-teaser p{font-size:13px;color:var(--tx2);line-height:1.9;margin-bottom:14px;}
+footer{background:var(--darker);color:rgba(255,255,255,0.6);text-align:center;padding:24px;font-size:12px;border-top:1px solid rgba(255,255,255,0.06);}
 footer span{color:var(--g2);}
+footer .f-links{display:flex;justify-content:center;gap:20px;margin-bottom:12px;flex-wrap:wrap;}
+footer .f-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:12px;transition:color 0.2s;}
+footer .f-links a:hover{color:var(--g2);}
+@media(max-width:640px){.hero h1{font-size:32px;}nav{align-items:flex-start;gap:12px;flex-direction:column;}.nav-links a{padding:7px 12px;}.mawhiba-banner,.about-teaser{flex-direction:column;text-align:center;}.section{padding:38px 16px;}.quiz-card{padding:22px;}}
 </style>
 </head>
 <body>
-
 <nav>
-  <div class="logo">
-    <div class="logo-icon">
-      <svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5b2d8e"/><path d="M20 7C13 7 8 13 8 19C8 26 14 32 20 36C26 32 32 26 32 19C32 13 27 7 20 7Z" fill="#c8860a"/><circle cx="20" cy="18" r="5" fill="white"/></svg>
-    </div>
-    <div class="logo-text">
-      <span class="main">موهبة</span>
-      <span class="sub">مؤسسة الملك عبدالعزيز للموهبة والإبداع</span>
-    </div>
-  </div>
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5b2d8e"/><path d="M20 7C13 7 8 13 8 19C8 26 14 32 20 36C26 32 32 26 32 19C32 13 27 7 20 7Z" fill="#c8860a"/><circle cx="20" cy="18" r="5" fill="white"/></svg></div>
+    <div class="logo-text"><span class="main">موهبة والصحة</span><span class="sub">برنامج الصحة في المدارس · ينبع</span></div>
+  </a>
   <div class="nav-links">
-    <a href="index.html" class="active">الرئيسية</a>
-    <a href="achievements.html">الإنجازات</a>
-    <a href="about.html">عني</a>
+    <a href="index.html" class="active">الرئيسية</a><a href="#games">الألعاب</a><a href="achievements.html">الإنجازات</a><a href="about.html">عني</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <div class="hero-badge">✨ برنامج الصحة في المدارس · ينبع</div>
+  <div class="floating-shapes"><div class="shape shape1"></div><div class="shape shape2"></div><div class="shape shape3"></div></div>
+  <div class="hero-badge">✨ برنامج الصحة في المدارس · ينبع البحر</div>
   <h1>حين تلتقي الموهبة<br>بـ <span class="accent">نبض الصحة</span></h1>
-  <p>في كل عقل موهوب بذرة تنتظر الرعاية،<br>وفي كل بيئة صحية تربةٌ خصبة للإبداع أن يزهر.</p>
-  <div class="mission-box">
-    <div class="mission-title">✦ رسالتنا</div>
-    <p>بذرة الموهبة لا تنمو ولا تزهر<br>إلا في بيئة صحية آمنة تحتضن العقل وتغذي الروح</p>
-    <div class="equation">العقل + غذاء صحي + عادات صحية = إنتاج يبقى لا استهلاك يفنى</div>
-  </div>
+  <p class="sub-heading">في كل عقل موهوب بذرة تنتظر الرعاية،<br>وفي كل بيئة صحية تربةٌ خصبة للإبداع أن يزهر.</p>
+  <div class="hero-cta"><a href="#quiz" class="btn-primary">اكتشف موهبتك 🎯</a><a href="#games" class="btn-ghost">مركز الألعاب</a></div>
 </div>
 
 <div class="stats-strip">
-  <div class="stat"><div class="num">٩+</div><div class="lbl">طالبة موهوبة</div></div>
-  <div class="stat"><div class="num">٥٤٠٠٠+</div><div class="lbl">رعتهم موهبة</div></div>
-  <div class="stat"><div class="num">٤٠٠+</div><div class="lbl">ميدالية دولية</div></div>
-  <div class="stat"><div class="num">٢٠٣٠</div><div class="lbl">رؤية المملكة</div></div>
+  <div class="stat"><span class="num">٩+</span><span class="lbl">طالبة موهوبة</span></div>
+  <div class="stat"><span class="num">٣+</span><span class="lbl">ورش تفعيل</span></div>
+  <div class="stat"><span class="num">٥٤٠٠٠+</span><span class="lbl">رعتهم موهبة وطنياً</span></div>
+  <div class="stat"><span class="num">٤٠٠+</span><span class="lbl">ميدالية دولية لموهبة</span></div>
 </div>
 
-<div class="container">
-
-  <!-- Mawhiba Info -->
-  <div class="mawhiba-info">
-    <div class="mh">
-      <div class="mlogo">
-        <svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#7b3fb5"/><path d="M20 6C13 6 8 12 8 18C8 26 14 31 20 36C26 31 32 26 32 18C32 12 27 6 20 6Z" fill="#c8860a" opacity="0.9"/><circle cx="20" cy="18" r="6" fill="white"/></svg>
-      </div>
-      <div>
-        <div style="font-size:15px;font-weight:700;color:var(--p);">مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع</div>
-        <div style="font-size:11px;color:var(--tx2);">مؤسسة وقفية غير ربحية · كيان من مؤسسة الملك عبدالله الإنسانية</div>
-      </div>
-    </div>
-    <p>موهبة ليست مجرد برنامج — هي حلمٌ وطني يكتشف في كل طالبة نجمةً تنتظر أن تضيء. تهدف إلى اكتشاف ورعاية الموهوبين والمبدعين في المجالات العلمية، رسالتها: إيجاد بيئة محفزة تعزز الشغف بالعلوم والمعرفة لبناء قادة المستقبل وخدمة الإنسانية. وذلك تحقيقاً لمستهدفات رؤية ٢٠٣٠.</p>
-    <div class="values-row">
-      <span class="val-badge">الشغف</span>
-      <span class="val-badge">التميز</span>
-      <span class="val-badge">الإبداع</span>
-      <span class="val-badge">التعاون</span>
-      <span class="val-badge">الثقة</span>
-    </div>
+<div class="section" style="padding-bottom:0;">
+  <div class="mawhiba-banner">
+    <div class="mlogo-big"><svg width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="rgba(255,255,255,0.2)"/><path d="M20 5C12 5 7 12 7 19C7 27 13 33 20 38C27 33 33 27 33 19C33 12 28 5 20 5Z" fill="#e6a020"/><circle cx="20" cy="18" r="7" fill="white"/></svg></div>
+    <div><h3>مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع</h3><p>موهبة ليست مجرد برنامج — هي حلمٌ وطني يكتشف في كل طالبة نجمةً تنتظر أن تضيء. رسالتها: إيجاد بيئة محفزة تعزز الشغف بالعلوم والمعرفة لبناء قادة المستقبل — تحقيقاً لمستهدفات رؤية ٢٠٣٠.</p><div class="val-chips"><span class="val-chip">الشغف</span><span class="val-chip">التميز</span><span class="val-chip">الإبداع</span><span class="val-chip">التعاون</span><span class="val-chip">الثقة</span></div></div>
   </div>
-
-  <!-- Health & Talent -->
-  <div class="sec-title">حين يُغذّى العقل الموهوب</div>
-  <div class="cards" style="margin-bottom:24px;">
-    <div class="card"><div class="icon">🧠</div><h3>دماغٌ بلا حدود</h3><p>العقل السليم هو بوابة الإبداع. الغذاء الصحي يشعل جذوة التفكير ويرفع سقف الإلهام</p></div>
-    <div class="card"><div class="icon">🥗</div><h3>وقود العباقرة</h3><p>ما تأكله يشكّل ما تفكر فيه. الأوميغا 3 والبروتين تبني أدمغة تصنع المعجزات</p></div>
-    <div class="card"><div class="icon">⚡</div><h3>جسدٌ نشط عقلٌ متقد</h3><p>الحركة تُضخّ الحياة في الدماغ وتفتح أبواباً من الإبداع لم تكن تعلم أنها موجودة</p></div>
-    <div class="card"><div class="icon">😴</div><h3>في الهدوء تُصنع الأفكار</h3><p>النوم الجيد يُرتّب أفكارك ويُجدد طاقتك ليستيقظ عبقريك في الصباح</p></div>
-  </div>
-
-  <!-- Video -->
-  <div class="video-section">
-    <h3>🎬 هل تعرف ما يحدث لعقلك كل يوم؟</h3>
-    <p class="vdesc">فيديو يكشف عن أسرار الدماغ وكيف تؤثر عاداتك اليومية على موهبتك وتفكيرك</p>
-    <div class="vid-frame">
-      <iframe src="https://www.youtube.com/embed/cqIKtymgMiM" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-    </div>
-  </div>
-
-  <!-- Tips -->
-  <div class="sec-title">عادات تصنع الفارق</div>
-  <div class="tips">
-    <div class="tip"><div class="ti">💧</div><h4>اشرب الحياة</h4><p>الماء يُحرّك عقلك قبل أن يُحرّك جسدك — ٨ أكواب تصنع يوماً مختلفاً</p></div>
-    <div class="tip"><div class="ti">📵</div><h4>أغلق الشاشة</h4><p>ساعة بلا هاتف قبل النوم تُعيد توصيل دماغك بأحلامه</p></div>
-    <div class="tip"><div class="ti">🫁</div><h4>تنفّس.. وابدأ</h4><p>ثلاثة أنفاس عميقة تُزيل الضباب وتُعيد التركيز من الصفر</p></div>
-    <div class="tip"><div class="ti">🎯</div><h4>هدفٌ واحد يكفي</h4><p>الموهوب الحقيقي لا يركض في كل اتجاه — يختار ويُتقن</p></div>
-  </div>
-
 </div>
 
-<footer>
-  © 1447 هـ · برنامج الصحة في المدارس · <span>مؤسسة موهبة</span> · محافظة ينبع · إعداد: أ. سهى سالم الحبيشي
-</footer>
+<div class="section">
+  <div class="sec-header"><span class="sec-tag">الصحة والموهبة</span><h2 class="sec-title">حين يُغذّى العقل الموهوب</h2></div>
+  <div class="health-grid">
+    <div class="h-card"><span class="icon">🧠</span><h3>دماغٌ بلا حدود</h3><p>العقل السليم بوابة الإبداع. الغذاء الصحي يشعل جذوة التفكير ويرفع سقف الإلهام</p></div>
+    <div class="h-card"><span class="icon">🥗</span><h3>وقود العباقرة</h3><p>ما تأكله يشكّل ما تفكر فيه. الأوميغا 3 والبروتين يبنيان أدمغة تصنع المعجزات</p></div>
+    <div class="h-card"><span class="icon">⚡</span><h3>جسدٌ نشط عقلٌ متقد</h3><p>الحركة تُضخّ الحياة في الدماغ وتفتح أبواب إبداع لم تكن تعلم أنها موجودة</p></div>
+    <div class="h-card"><span class="icon">😴</span><h3>في الهدوء تُصنع الأفكار</h3><p>النوم الجيد يُرتّب أفكارك ويُجدد طاقتك ليستيقظ عبقريك في الصباح</p></div>
+  </div>
+</div>
 
+<div class="section" style="padding-top:0;"><div class="video-wrap"><p class="vid-title">🎬 هل تعرف ما يحدث لعقلك كل يوم؟</p><p class="vid-desc">فيديو يكشف أسرار الدماغ وكيف تؤثر عاداتك اليومية على موهبتك وتفكيرك</p><div class="vid-frame"><iframe src="https://www.youtube.com/embed/cqIKtymgMiM" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div></div></div>
+
+<div class="section" style="padding-top:0;">
+  <div class="sec-header"><span class="sec-tag">عادات يومية</span><h2 class="sec-title">عادات تصنع الفارق</h2></div>
+  <div class="tips-grid">
+    <div class="tip"><div class="ti">💧</div><h4>اشرب الحياة</h4><p>الماء يُحرّك عقلك — ٨ أكواب تصنع يوماً مختلفاً</p></div>
+    <div class="tip"><div class="ti">📵</div><h4>أغلق الشاشة</h4><p>ساعة بلا هاتف قبل النوم تُعيد دماغك لأحلامه</p></div>
+    <div class="tip"><div class="ti">🫁</div><h4>تنفّس.. وابدأ</h4><p>ثلاثة أنفاس عميقة تُزيل الضباب وتُعيد التركيز</p></div>
+    <div class="tip"><div class="ti">🎯</div><h4>هدفٌ واحد يكفي</h4><p>الموهوب الحقيقي يختار ويُتقن — لا يركض في كل اتجاه</p></div>
+  </div>
+</div>
+
+<div class="section" id="games" style="padding-top:0;">
+  <div class="sec-header"><span class="sec-tag">مركز تفاعلي</span><h2 class="sec-title">الألعاب التفاعلية</h2></div>
+  <div class="games-home-wrap">
+
+<style>
+/* ألعاب مدمجة داخل صفحة الهوم */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--color-background-tertiary);color:var(--color-text-primary);font-size:14px;}
+.board-header{padding:24px 20px 0;text-align:center;}
+.board-header h2{font-size:20px;font-weight:700;color:#5b2d8e;margin-bottom:6px;}
+.board-header p{font-size:13px;color:var(--color-text-secondary);}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:20px;}
+.g-card{
+  background:var(--color-background-primary);
+  border:1.5px solid var(--color-border-tertiary);
+  border-radius:16px;padding:18px 12px;text-align:center;
+  cursor:pointer;transition:all 0.2s;
+}
+.g-card:hover{border-color:#7b3fb5;transform:translateY(-3px);}
+.g-card .gi{font-size:32px;margin-bottom:10px;display:block;}
+.g-card h3{font-size:13px;font-weight:600;color:#5b2d8e;margin-bottom:4px;}
+.g-card p{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.g-card .diff{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-top:6px;font-weight:600;}
+.d-easy{background:#e8f5e9;color:#2e7d32;}
+.d-med{background:#fff8e1;color:#e65100;}
+.d-hard{background:#fce4ec;color:#880e4f;}
+.game-area{display:none;padding:16px 20px 20px;}
+.back-btn{background:none;border:1.5px solid var(--color-border-secondary);border-radius:10px;padding:7px 16px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);margin-bottom:16px;transition:all 0.2s;}
+.back-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary);}
+.game-title{font-size:17px;font-weight:700;color:#5b2d8e;margin-bottom:16px;}
+
+/* PUZZLE */
+.puzzle-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:300px;margin:0 auto;}
+.p-tile{
+  aspect-ratio:1;background:#7b3fb5;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;color:white;
+  cursor:pointer;transition:all 0.15s;user-select:none;
+}
+.p-tile:active{transform:scale(0.93);}
+.p-tile.empty{background:#f0e8fa;cursor:default;}
+.puzzle-info{display:flex;justify-content:space-between;align-items:center;max-width:300px;margin:12px auto 0;font-size:13px;}
+.puzzle-win{text-align:center;padding:16px;font-size:16px;font-weight:700;color:#2e7d32;display:none;}
+
+/* COLORING */
+.color-canvas-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;}
+.color-palette{display:flex;flex-direction:column;gap:8px;}
+.c-swatch{width:36px;height:36px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.15s;}
+.c-swatch.active{border-color:var(--color-text-primary);transform:scale(1.15);}
+.color-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;flex:1;}
+.c-cell{
+  aspect-ratio:1;border-radius:4px;cursor:pointer;
+  border:1px solid var(--color-border-tertiary);
+  transition:background 0.1s;
+}
+.color-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+
+/* PATTERN */
+.pattern-display{font-size:28px;letter-spacing:8px;text-align:center;padding:20px;background:var(--color-background-secondary);border-radius:12px;margin-bottom:14px;min-height:70px;}
+.pattern-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:400px;margin:0 auto;}
+.p-opt{font-size:22px;padding:14px;border:1.5px solid var(--color-border-tertiary);border-radius:12px;cursor:pointer;background:var(--color-background-primary);transition:all 0.15s;text-align:center;}
+.p-opt:hover{border-color:#7b3fb5;background:#f0e8fa;}
+.p-opt.correct{border-color:#2e7d32;background:#e8f5e9;}
+.p-opt.wrong{border-color:#c62828;background:#ffebee;}
+.pattern-score{font-size:13px;color:var(--color-text-secondary);text-align:center;margin-top:10px;}
+
+/* MATH */
+.math-q{text-align:center;font-size:36px;font-weight:700;color:#5b2d8e;padding:24px;background:var(--color-background-secondary);border-radius:16px;margin-bottom:14px;}
+.math-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:360px;margin:0 auto;}
+.m-opt{padding:16px;border:1.5px solid var(--color-border-tertiary);border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;background:var(--color-background-primary);text-align:center;transition:all 0.15s;}
+.m-opt:hover{border-color:#7b3fb5;background:#f0e8fa;}
+.m-opt.correct{border-color:#2e7d32;background:#e8f5e9;color:#2e7d32;}
+.m-opt.wrong{border-color:#c62828;background:#ffebee;color:#c62828;}
+.math-stats{display:flex;justify-content:center;gap:20px;margin-bottom:12px;font-size:13px;}
+.math-timer{font-size:22px;font-weight:700;color:#c8860a;text-align:center;margin-bottom:8px;}
+
+/* MEMORY */
+.mem-grid{display:grid;gap:8px;max-width:360px;margin:0 auto;}
+.mem-card{
+  aspect-ratio:1;background:#7b3fb5;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;
+  transition:all 0.2s;user-select:none;
+}
+.mem-card.flipped{background:#f0e8fa;}
+.mem-card.matched{background:#e8f5e9;cursor:default;}
+.mem-card.hidden-face{color:transparent;}
+.mem-info{display:flex;justify-content:space-between;max-width:360px;margin:10px auto 0;font-size:13px;}
+
+/* WORD SCRAMBLE */
+.scramble-word{text-align:center;font-size:34px;font-weight:700;letter-spacing:12px;color:#7b3fb5;padding:20px;background:var(--color-background-secondary);border-radius:14px;margin-bottom:14px;}
+.scramble-hint{text-align:center;font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;}
+.scramble-input{display:flex;gap:8px;max-width:340px;margin:0 auto;}
+.scramble-input input{flex:1;padding:10px 14px;border-radius:10px;border:1.5px solid var(--color-border-secondary);font-size:16px;text-align:center;color:var(--color-text-primary);background:var(--color-background-primary);}
+.scramble-input button{padding:10px 18px;border-radius:10px;background:#7b3fb5;border:none;color:white;font-size:14px;font-weight:600;cursor:pointer;}
+.scramble-feedback{text-align:center;font-size:15px;font-weight:600;margin-top:10px;min-height:24px;}
+
+/* SPEED SORT */
+.sort-wrap{max-width:400px;margin:0 auto;}
+.sort-question{font-size:15px;color:var(--color-text-secondary);margin-bottom:12px;text-align:center;}
+.sort-items{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.sort-item{
+  padding:10px 16px;border-radius:10px;border:1.5px solid var(--color-border-secondary);
+  cursor:pointer;font-size:14px;background:var(--color-background-primary);
+  transition:all 0.15s;
+}
+.sort-item:hover{border-color:#7b3fb5;background:#f0e8fa;}
+.sort-item.selected{background:#7b3fb5;color:white;border-color:#7b3fb5;}
+.sort-item.correct-pos{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32;cursor:default;}
+.sort-item.wrong-pos{background:#ffebee;border-color:#c62828;color:#c62828;}
+.sort-slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.sort-slot{
+  width:54px;height:40px;border-radius:10px;border:1.5px dashed var(--color-border-secondary);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--color-text-secondary);
+  transition:all 0.15s;
+}
+.sort-slot.filled{border-style:solid;border-color:#7b3fb5;color:#5b2d8e;background:#f0e8fa;}
+
+/* COMMON */
+.score-badge{display:inline-block;background:#5b2d8e;color:white;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.action-btn{background:#7b3fb5;border:none;color:white;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s;margin-top:10px;}
+.action-btn:hover{background:#5b2d8e;}
+.feedback{text-align:center;font-size:14px;font-weight:600;min-height:22px;margin-top:8px;}
+.feedback.ok{color:#2e7d32;}
+.feedback.no{color:#c62828;}
+</style>
+
+<div class="board-header">
+  <h2>مركز الألعاب التفاعلية</h2>
+  <p>اختر لعبة وابدأ التحدي</p>
+</div>
+
+<div class="games-grid" id="games-grid">
+  <div class="g-card" onclick="openGame('puzzle')">
+    <span class="gi">🧩</span>
+    <h3>بزل الأرقام</h3>
+    <p>رتّب الأرقام من ١ إلى ٨</p>
+    <span class="diff d-med">متوسط</span>
+  </div>
+  <div class="g-card" onclick="openGame('color')">
+    <span class="gi">🎨</span>
+    <h3>التلوين الحر</h3>
+    <p>لوّن المربعات بألوانك</p>
+    <span class="diff d-easy">سهل</span>
+  </div>
+  <div class="g-card" onclick="openGame('pattern')">
+    <span class="gi">🔢</span>
+    <h3>اكتشف النمط</h3>
+    <p>أكمل التسلسل الصحيح</p>
+    <span class="diff d-med">متوسط</span>
+  </div>
+  <div class="g-card" onclick="openGame('math')">
+    <span class="gi">⚡</span>
+    <h3>حسابات سريعة</h3>
+    <p>أسرع ما يمكن في ٦٠ ثانية</p>
+    <span class="diff d-hard">صعب</span>
+  </div>
+  <div class="g-card" onclick="openGame('memory')">
+    <span class="gi">🃏</span>
+    <h3>لعبة الذاكرة</h3>
+    <p>اعثر على الأزواج المتطابقة</p>
+    <span class="diff d-med">متوسط</span>
+  </div>
+  <div class="g-card" onclick="openGame('scramble')">
+    <span class="gi">📝</span>
+    <h3>ترتيب الكلمات</h3>
+    <p>خمّن الكلمة المشفرة</p>
+    <span class="diff d-easy">سهل</span>
+  </div>
+</div>
+
+<div class="game-area" id="game-area">
+  <button class="back-btn" onclick="closeGame()">← العودة للألعاب</button>
+  <div id="game-content"></div>
+</div>
+
+<script>
+function openGame(id){
+  document.getElementById('games-grid').parentElement.querySelector('.board-header').style.display='none';
+  document.getElementById('games-grid').style.display='none';
+  const ga=document.getElementById('game-area');
+  ga.style.display='block';
+  const gc=document.getElementById('game-content');
+  gc.innerHTML='';
+  if(id==='puzzle') initPuzzle(gc);
+  else if(id==='color') initColor(gc);
+  else if(id==='pattern') initPattern(gc);
+  else if(id==='math') initMath(gc);
+  else if(id==='memory') initMemory(gc);
+  else if(id==='scramble') initScramble(gc);
+}
+function closeGame(){
+  clearInterval(window._mathTimer);
+  document.getElementById('games-grid').style.display='grid';
+  document.getElementById('game-area').style.display='none';
+  document.querySelector('.board-header').style.display='block';
+}
+
+/* ──────────────── PUZZLE ──────────────── */
+function initPuzzle(el){
+  el.innerHTML=`<div class="game-title">بزل الأرقام ٨</div>
+  <div class="puzzle-info"><span>نقلات: <b id="pmoves">0</b></span><button class="action-btn" style="margin:0;padding:6px 14px;font-size:12px" onclick="shufflePuzzle()">خلط جديد</button></div>
+  <div style="height:10px"></div>
+  <div class="puzzle-wrap" id="puzzle-grid"></div>
+  <div class="puzzle-win" id="puzzle-win">🎉 أحسنت! حللت البزل!</div>`;
+  window._pmoves=0;
+  window._ptiles=[1,2,3,4,5,6,7,8,0];
+  shufflePuzzle();
+}
+function renderPuzzle(){
+  const g=document.getElementById('puzzle-grid');if(!g)return;
+  g.innerHTML='';
+  window._ptiles.forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='p-tile'+(v===0?' empty':'');
+    d.textContent=v===0?'':v;
+    if(v!==0) d.onclick=()=>moveTile(i);
+    g.appendChild(d);
+  });
+  const win=window._ptiles.slice(0,8).every((v,i)=>v===i+1)&&window._ptiles[8]===0;
+  if(win){const w=document.getElementById('puzzle-win');if(w)w.style.display='block';}
+}
+function moveTile(i){
+  const t=window._ptiles;
+  const e=t.indexOf(0);
+  const moves=[-1,1,-3,3];
+  const valid=moves.filter(m=>{
+    const ni=e+m;
+    if(ni<0||ni>8)return false;
+    if((m===1&&e%3===2)||(m===-1&&e%3===0))return false;
+    return ni===i;
+  });
+  if(valid.length){
+    [t[e],t[i]]=[t[i],t[e]];
+    window._pmoves++;
+    const mv=document.getElementById('pmoves');if(mv)mv.textContent=window._pmoves;
+    const w=document.getElementById('puzzle-win');if(w)w.style.display='none';
+    renderPuzzle();
+  }
+}
+function shufflePuzzle(){
+  const t=[1,2,3,4,5,6,7,8,0];
+  for(let i=0;i<200;i++){
+    const e=t.indexOf(0);
+    const m=[-1,1,-3,3].filter(m=>{
+      const ni=e+m;
+      if(ni<0||ni>8)return false;
+      if((m===1&&e%3===2)||(m===-1&&e%3===0))return false;
+      return true;
+    });
+    const mv=m[Math.floor(Math.random()*m.length)];
+    [t[e],t[e+mv]]=[t[e+mv],t[e]];
+  }
+  window._ptiles=t;window._pmoves=0;
+  const mv=document.getElementById('pmoves');if(mv)mv.textContent=0;
+  const w=document.getElementById('puzzle-win');if(w)w.style.display='none';
+  renderPuzzle();
+}
+
+/* ──────────────── COLOR ──────────────── */
+function initColor(el){
+  const cols=['#e53935','#e91e63','#9c27b0','#3f51b5','#2196f3','#009688','#4caf50','#cddc39','#ff9800','#795548','#ffffff','#000000'];
+  el.innerHTML=`<div class="game-title">التلوين الحر</div>
+  <div class="color-canvas-wrap">
+    <div class="color-palette" id="cp">${cols.map((c,i)=>`<div class="c-swatch${i===0?' active':''}" style="background:${c}" onclick="setColor('${c}',this)"></div>`).join('')}</div>
+    <div style="flex:1">
+      <div class="color-grid" id="cg"></div>
+      <div class="color-tools">
+        <button class="action-btn" style="margin:0;padding:7px 14px;font-size:12px" onclick="clearCanvas()">مسح الكل</button>
+        <button class="action-btn" style="margin:0;padding:7px 14px;font-size:12px;background:#5f5e5a" onclick="fillRandom()">تلوين عشوائي</button>
+      </div>
+    </div>
+  </div>`;
+  window._curColor=cols[0];
+  const g=document.getElementById('cg');
+  for(let i=0;i<100;i++){
+    const c=document.createElement('div');
+    c.className='c-cell';
+    c.style.background='var(--color-background-secondary)';
+    let painting=false;
+    c.addEventListener('mousedown',()=>{painting=true;c.style.background=window._curColor;});
+    c.addEventListener('mouseover',()=>{if(painting)c.style.background=window._curColor;});
+    c.addEventListener('mouseup',()=>{painting=false;});
+    c.addEventListener('touchstart',(e)=>{e.preventDefault();c.style.background=window._curColor;},{passive:false});
+    g.appendChild(c);
+  }
+  document.addEventListener('mouseup',()=>{});
+}
+function setColor(c,el){
+  window._curColor=c;
+  document.querySelectorAll('.c-swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+function clearCanvas(){
+  document.querySelectorAll('.c-cell').forEach(c=>c.style.background='var(--color-background-secondary)');
+}
+function fillRandom(){
+  const cols=['#e53935','#e91e63','#9c27b0','#3f51b5','#2196f3','#009688','#4caf50','#cddc39','#ff9800'];
+  document.querySelectorAll('.c-cell').forEach(c=>{
+    c.style.background=cols[Math.floor(Math.random()*cols.length)];
+  });
+}
+
+/* ──────────────── PATTERN ──────────────── */
+const _pats=[
+  {seq:['🔴','🔵','🔴','🔵','🔴','?'],ans:'🔵',opts:['🔵','🟡','🟢','🔴']},
+  {seq:['⭐','⭐','💫','⭐','⭐','?'],ans:'💫',opts:['⭐','💫','🌟','✨']},
+  {seq:['🟦','🟥','🟦','🟥','🟦','?'],ans:'🟥',opts:['🟦','🟥','🟨','🟩']},
+  {seq:['1','2','4','8','16','?'],ans:'32',opts:['24','30','32','28'],isNum:true},
+  {seq:['2','5','10','17','26','?'],ans:'37',opts:['33','35','37','39'],isNum:true},
+  {seq:['🐱','🐶','🐱','🐶','🐱','?'],ans:'🐶',opts:['🐱','🐶','🐭','🐰']},
+  {seq:['🌙','🌟','🌙','🌟','🌙','?'],ans:'🌟',opts:['🌙','🌟','☀️','🌈']},
+  {seq:['3','6','9','12','15','?'],ans:'18',opts:['16','17','18','19'],isNum:true},
+];
+function initPattern(el){
+  window._patScore=0;window._patQ=0;
+  el.innerHTML=`<div class="game-title">اكتشف النمط</div>
+  <div class="pattern-score" id="pat-score">النقاط: <span class="score-badge">0</span></div>
+  <div style="height:12px"></div>
+  <div class="pattern-display" id="pat-seq"></div>
+  <div class="pattern-opts" id="pat-opts"></div>
+  <div class="feedback" id="pat-fb"></div>`;
+  loadPattern();
+}
+function loadPattern(){
+  const pats=[..._pats].sort(()=>Math.random()-0.5);
+  const p=pats[window._patQ%pats.length];
+  window._curPat=p;
+  const seq=document.getElementById('pat-seq');
+  if(seq) seq.textContent=p.seq.join('  ');
+  const opts=document.getElementById('pat-opts');
+  if(!opts)return;
+  opts.innerHTML='';
+  const shuffled=[...p.opts].sort(()=>Math.random()-0.5);
+  shuffled.forEach(o=>{
+    const b=document.createElement('div');
+    b.className='p-opt';
+    b.textContent=o;
+    b.onclick=()=>checkPattern(o,b);
+    opts.appendChild(b);
+  });
+  const fb=document.getElementById('pat-fb');if(fb)fb.textContent='';
+}
+function checkPattern(ans,btn){
+  document.querySelectorAll('.p-opt').forEach(b=>b.onclick=null);
+  const fb=document.getElementById('pat-fb');
+  if(ans===window._curPat.ans){
+    btn.classList.add('correct');
+    window._patScore+=10;
+    if(fb){fb.textContent='ممتاز! +١٠';fb.className='feedback ok';}
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.p-opt').forEach(b=>{if(b.textContent===window._curPat.ans)b.classList.add('correct');});
+    if(fb){fb.textContent='خطأ! الإجابة: '+window._curPat.ans;fb.className='feedback no';}
+  }
+  const sc=document.getElementById('pat-score');
+  if(sc) sc.innerHTML=`النقاط: <span class="score-badge">${window._patScore}</span>`;
+  window._patQ++;
+  setTimeout(loadPattern,1400);
+}
+
+/* ──────────────── MATH ──────────────── */
+function initMath(el){
+  window._mathScore=0;window._mathTotal=0;window._mathTime=60;
+  clearInterval(window._mathTimer);
+  el.innerHTML=`<div class="game-title">الحسابات السريعة</div>
+  <div class="math-stats">
+    <span>النقاط: <span class="score-badge" id="mscore">0</span></span>
+    <span>الأسئلة: <span id="mtotal">0</span></span>
+  </div>
+  <div class="math-timer" id="mtimer">⏱ ٦٠</div>
+  <div class="math-q" id="math-q"></div>
+  <div class="math-opts" id="math-opts"></div>
+  <div class="feedback" id="math-fb"></div>`;
+  loadMath();
+  window._mathTimer=setInterval(()=>{
+    window._mathTime--;
+    const t=document.getElementById('mtimer');
+    if(t) t.textContent='⏱ '+toAr(window._mathTime);
+    if(window._mathTime<=0){
+      clearInterval(window._mathTimer);
+      const gc=document.getElementById('game-content');
+      if(gc){
+        const q=document.getElementById('math-q');if(q)q.textContent='انتهى الوقت!';
+        const o=document.getElementById('math-opts');if(o)o.innerHTML='';
+        const fb=document.getElementById('math-fb');
+        if(fb){fb.textContent=`النتيجة: ${toAr(window._mathScore)} نقطة من ${toAr(window._mathTotal)} سؤال`;fb.className='feedback ok';}
+      }
+    }
+  },1000);
+}
+function toAr(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+function loadMath(){
+  if(window._mathTime<=0)return;
+  const ops=['+','-','×'];
+  const op=ops[Math.floor(Math.random()*ops.length)];
+  let a,b,ans;
+  if(op==='+'){a=Math.floor(Math.random()*50)+1;b=Math.floor(Math.random()*50)+1;ans=a+b;}
+  else if(op==='-'){a=Math.floor(Math.random()*50)+10;b=Math.floor(Math.random()*a)+1;ans=a-b;}
+  else{a=Math.floor(Math.random()*12)+1;b=Math.floor(Math.random()*12)+1;ans=a*b;}
+  window._mathAns=ans;
+  const q=document.getElementById('math-q');if(q)q.textContent=`${toAr(a)} ${op} ${toAr(b)} = ?`;
+  const wrong=new Set();
+  while(wrong.size<3){const w=ans+Math.floor(Math.random()*20)-10;if(w!==ans&&w>=0)wrong.add(w);}
+  const opts=[ans,...wrong].sort(()=>Math.random()-0.5);
+  const o=document.getElementById('math-opts');if(!o)return;
+  o.innerHTML='';
+  opts.forEach(v=>{
+    const b=document.createElement('div');
+    b.className='m-opt';
+    b.textContent=toAr(v);
+    b.onclick=()=>checkMath(v,b);
+    o.appendChild(b);
+  });
+  const fb=document.getElementById('math-fb');if(fb)fb.textContent='';
+}
+function checkMath(v,btn){
+  document.querySelectorAll('.m-opt').forEach(b=>b.onclick=null);
+  window._mathTotal++;
+  const fb=document.getElementById('math-fb');
+  if(v===window._mathAns){
+    btn.classList.add('correct');
+    window._mathScore+=10;
+    if(fb){fb.textContent='صح! +١٠';fb.className='feedback ok';}
+  } else {
+    btn.classList.add('wrong');
+    if(fb){fb.textContent='خطأ!';fb.className='feedback no';}
+  }
+  const sc=document.getElementById('mscore');if(sc)sc.textContent=toAr(window._mathScore);
+  const tt=document.getElementById('mtotal');if(tt)tt.textContent=toAr(window._mathTotal);
+  setTimeout(loadMath,600);
+}
+
+/* ──────────────── MEMORY ──────────────── */
+function initMemory(el){
+  const emojis=['🌟','🎨','🧠','🔬','📚','🎯','🌈','💡'];
+  const pairs=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  window._memCards=pairs.map((e,i)=>({id:i,val:e,flipped:false,matched:false}));
+  window._memFirst=null;window._memLock=false;window._memMoves=0;window._memMatches=0;
+  el.innerHTML=`<div class="game-title">لعبة الذاكرة</div>
+  <div class="mem-info"><span>نقلات: <span id="mm">0</span></span><span>أزواج: <span id="mp">0</span>/٨</span></div>
+  <div style="height:8px"></div>
+  <div class="mem-grid" id="mem-grid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="feedback" id="mem-fb"></div>`;
+  renderMemory();
+}
+function renderMemory(){
+  const g=document.getElementById('mem-grid');if(!g)return;
+  g.innerHTML='';
+  window._memCards.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='mem-card'+(c.matched?' matched':c.flipped?' flipped':' hidden-face');
+    d.textContent=c.flipped||c.matched?c.val:'?';
+    if(!c.matched&&!c.flipped) d.onclick=()=>flipCard(i);
+    g.appendChild(d);
+  });
+}
+function flipCard(i){
+  if(window._memLock)return;
+  const c=window._memCards[i];
+  if(c.flipped||c.matched)return;
+  c.flipped=true;
+  if(!window._memFirst){window._memFirst=i;renderMemory();return;}
+  window._memLock=true;window._memMoves++;
+  const mm=document.getElementById('mm');if(mm)mm.textContent=toAr(window._memMoves);
+  const first=window._memCards[window._memFirst];
+  renderMemory();
+  if(first.val===c.val){
+    first.matched=true;c.matched=true;first.flipped=false;c.flipped=false;
+    window._memMatches++;
+    const mp=document.getElementById('mp');if(mp)mp.textContent=toAr(window._memMatches);
+    window._memFirst=null;window._memLock=false;
+    const fb=document.getElementById('mem-fb');
+    if(window._memMatches===8&&fb){fb.textContent='🎉 رائع! وجدت كل الأزواج!';fb.className='feedback ok';}
+    renderMemory();
+  } else {
+    setTimeout(()=>{
+      first.flipped=false;c.flipped=false;
+      window._memFirst=null;window._memLock=false;
+      renderMemory();
+    },900);
+  }
+}
+
+/* ──────────────── SCRAMBLE ──────────────── */
+const _words=[
+  {word:'موهبة',hint:'شيء يميزك عن غيرك'},
+  {word:'صحة',hint:'أهم من المال'},
+  {word:'علوم',hint:'تدرسها في المدرسة'},
+  {word:'إبداع',hint:'فكرة جديدة ومبتكرة'},
+  {word:'ذكاء',hint:'قدرة عقلية'},
+  {word:'رياضة',hint:'تقوي الجسم والعقل'},
+  {word:'كتاب',hint:'مصدر المعرفة'},
+  {word:'نجاح',hint:'ثمرة الجهد والمثابرة'},
+];
+function initScramble(el){
+  window._scrScore=0;window._scrIdx=0;
+  window._scrWords=[..._words].sort(()=>Math.random()-0.5);
+  el.innerHTML=`<div class="game-title">ترتيب الكلمات</div>
+  <div style="text-align:center;margin-bottom:10px">النقاط: <span class="score-badge" id="scr-score">0</span></div>
+  <div class="scramble-word" id="scr-word"></div>
+  <div class="scramble-hint" id="scr-hint"></div>
+  <div class="scramble-input">
+    <input id="scr-inp" type="text" placeholder="اكتب الكلمة..." autocomplete="off">
+    <button onclick="checkScramble()">تحقق</button>
+  </div>
+  <div class="scramble-feedback" id="scr-fb"></div>
+  <div style="text-align:center"><button class="action-btn" onclick="nextScramble()" style="margin-top:12px">التالي ←</button></div>`;
+  loadScramble();
+  document.getElementById('scr-inp').addEventListener('keydown',e=>{if(e.key==='Enter')checkScramble();});
+}
+function scrambleWord(w){
+  const arr=w.split('');
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr.join('  ');
+}
+function loadScramble(){
+  const w=window._scrWords[window._scrIdx%window._scrWords.length];
+  window._curWord=w.word;
+  const sw=document.getElementById('scr-word');if(sw)sw.textContent=scrambleWord(w.word);
+  const sh=document.getElementById('scr-hint');if(sh)sh.textContent='تلميح: '+w.hint;
+  const inp=document.getElementById('scr-inp');if(inp){inp.value='';inp.focus();}
+  const fb=document.getElementById('scr-fb');if(fb)fb.textContent='';
+}
+function checkScramble(){
+  const inp=document.getElementById('scr-inp');if(!inp)return;
+  const val=inp.value.trim();
+  const fb=document.getElementById('scr-fb');
+  if(val===window._curWord){
+    window._scrScore+=15;
+    if(fb){fb.textContent='ممتاز! +١٥ نقطة';fb.style.color='#2e7d32';}
+    const sc=document.getElementById('scr-score');if(sc)sc.textContent=toAr(window._scrScore);
+    setTimeout(nextScramble,1000);
+  } else {
+    if(fb){fb.textContent='حاول مرة أخرى...';fb.style.color='#c62828';}
+    inp.focus();
+  }
+}
+function nextScramble(){
+  window._scrIdx++;
+  loadScramble();
+}
+</script>
+
+  </div>
+</div>
+
+<div class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <div class="quiz-header"><div class="qtag">🎮 لعبة تفاعلية</div><h2>اكتشف نوع موهبتك!</h2><p>أجب على ٥ أسئلة بصدق واكتشف البرنامج المناسب لك في موهبة</p></div>
+    <div class="quiz-card">
+      <div class="quiz-progress"><span class="q-num" id="q-counter">سؤال ١ من ٥</span><div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:20%"></div></div><div class="score-dots"><div class="s-dot"></div><div class="s-dot"></div><div class="s-dot"></div><div class="s-dot"></div><div class="s-dot"></div></div></div>
+      <div id="quiz-body"><span class="quiz-emoji" id="q-emoji">🤔</span><p class="quiz-question" id="q-text"></p><div class="quiz-options" id="q-options"></div></div>
+      <div class="quiz-result" id="quiz-result"><span class="result-emoji" id="r-emoji"></span><div class="result-title" id="r-title"></div><div class="result-desc" id="r-desc"></div><div class="result-badge" id="r-badge"></div></div>
+      <div class="quiz-nav"><button class="quiz-restart" id="btn-restart" onclick="restartQuiz()">↺ إعادة اللعبة</button><button class="quiz-next" id="btn-next" onclick="nextQuestion()">التالي ←</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="section"><div class="about-teaser"><div class="about-avatar">🌟</div><div><h3>أ. سهى سالم الحبيشي</h3><p>لا تسألني عن العمل، سلني عن الشغف. في كل طالبة أرى بذرةً تستحق أن تُسقى، وفي كل موهبة مكتشفة أرى وطناً يزهر.</p><a href="about.html" class="btn-primary" style="font-size:13px;padding:10px 22px;">تعرّف علي أكثر ←</a></div></div></div>
+
+<footer><div class="f-links"><a href="index.html">الرئيسية</a><a href="#games">الألعاب</a><a href="achievements.html">الإنجازات</a><a href="about.html">عني</a><a href="https://www.mawhiba.sa" target="_blank">موهبة</a></div>© 1447 هـ · برنامج الصحة في المدارس · <span>مؤسسة موهبة</span> · محافظة ينبع · إعداد: أ. سهى سالم الحبيشي</footer>
+
+<script>
+const questions=[{emoji:"🎨",text:"ما الذي تفضّله في وقت الفراغ؟",options:[{icon:"🎨",text:"الرسم والتلوين",score:{art:3,science:0,math:0,creative:1}},{icon:"🔬",text:"تجارب وأبحاث علمية",score:{art:0,science:3,math:1,creative:1}},{icon:"🧮",text:"حل الألغاز والأرقام",score:{art:0,science:1,math:3,creative:1}},{icon:"✍️",text:"الكتابة والخط والتعبير",score:{art:1,science:0,math:0,creative:3}}]},{emoji:"🏆",text:"في أي مسابقة تحب أن تشارك؟",options:[{icon:"🖼️",text:"معرض الفنون",score:{art:3,science:0,math:0,creative:2}},{icon:"🧪",text:"أولمبياد العلوم (نسمو)",score:{art:0,science:3,math:2,creative:0}},{icon:"📐",text:"أولمبياد الرياضيات",score:{art:0,science:1,math:3,creative:0}},{icon:"💡",text:"مسابقة الأفكار والاختراعات",score:{art:1,science:2,math:1,creative:3}}]},{emoji:"🧠",text:"عندما تواجه مشكلة، كيف تحلّها؟",options:[{icon:"🎭",text:"أعبّر عنها بطريقة إبداعية",score:{art:3,science:0,math:0,creative:2}},{icon:"📊",text:"أجمع بيانات وأحللها",score:{art:0,science:3,math:2,creative:0}},{icon:"🔢",text:"أحسبها وأضع معادلة",score:{art:0,science:1,math:3,creative:0}},{icon:"💭",text:"أفكر بطرق جديدة غير تقليدية",score:{art:1,science:1,math:0,creative:3}}]},{emoji:"🌟",text:"أي جملة تصفك أكثر؟",options:[{icon:"🎨",text:"أرى الجمال فيما لا يراه الآخرون",score:{art:3,science:0,math:0,creative:2}},{icon:"🔍",text:"أحب استكشاف كيف تعمل الأشياء",score:{art:0,science:3,math:1,creative:1}},{icon:"📏",text:"الأرقام لها منطق لا أستطيع مقاومته",score:{art:0,science:1,math:3,creative:0}},{icon:"🚀",text:"أحلم بأشياء لم توجد بعد",score:{art:1,science:1,math:0,creative:3}}]},{emoji:"💪",text:"ما الذي يجعلك تستمر حتى النهاية؟",options:[{icon:"✨",text:"الجمال الذي سأصنعه",score:{art:3,science:0,math:0,creative:2}},{icon:"🔬",text:"اكتشاف شيء لم يُعرف من قبل",score:{art:0,science:3,math:1,creative:1}},{icon:"🎯",text:"إثبات صحة الحل الرياضي",score:{art:0,science:1,math:3,creative:0}},{icon:"🌈",text:"فكرة مجنونة قد تغير العالم",score:{art:1,science:1,math:0,creative:3}}]}];
+const results={art:{emoji:"🎨",title:"موهبة فنية نادرة!",desc:"أنتِ ترسمين بريشة قلبك قبل يدك. الجمال حيثما ذهبتِ يتبعك — استثمري موهبتك في البرامج الفنية لموهبة.",badge:"🏅 موهوبة في الفنون والإبداع البصري",color:"#f59e0b"},science:{emoji:"🔬",title:"عقلٌ علمي استثنائي!",desc:"الكون مختبرك الكبير! أنتِ من ستكتشفن المجهول وتسطّرن أبحاثاً تغير حياة الناس. برنامج نسمو ينتظرك.",badge:"🏅 موهوبة في العلوم والبحث العلمي",color:"#22c55e"},math:{emoji:"🧮",title:"عبقرية الأرقام!",desc:"الرياضيات لغتك الأم والأرقام تحكي لك قصصاً لا يسمعها غيرك. أولمبياد الرياضيات ينتظر قدومك.",badge:"🏅 موهوبة في الرياضيات والمنطق",color:"#3b82f6"},creative:{emoji:"💡",title:"مخترعة المستقبل!",desc:"عقلك يرى ما لم يُخترع بعد — هذا بالضبط ما تبحث عنه موهبة! أفكارك الجنونية هي الحلول التي يحتاجها غدنا.",badge:"🏅 موهوبة في الابتكار والاختراع",color:"#a855f7"}};
+let currentQ=0,scores={art:0,science:0,math:0,creative:0},answered=false;
+const dotsEl=document.querySelectorAll('.s-dot');
+function toArabicNum(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+function renderQuestion(){
+  const q=questions[currentQ];
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-text').textContent=q.text;
+  document.getElementById('q-counter').textContent=`سؤال ${toArabicNum(currentQ+1)} من ٥`;
+  document.getElementById('progress-fill').style.width=((currentQ+1)/5*100)+'%';
+  const opts=document.getElementById('q-options'); opts.innerHTML='';
+  q.options.forEach((o,i)=>{const btn=document.createElement('button');btn.className='q-opt';btn.innerHTML=`<div class="opt-icon">${o.icon}</div><span>${o.text}</span>`;btn.onclick=()=>selectAnswer(i);opts.appendChild(btn);});
+  document.getElementById('btn-next').classList.remove('show');
+  document.getElementById('quiz-body').style.display='block';
+  document.getElementById('quiz-result').style.display='none';
+  answered=false;
+}
+function selectAnswer(idx){
+  if(answered)return; answered=true;
+  const chosen=questions[currentQ].options[idx];
+  Object.keys(chosen.score).forEach(k=>scores[k]+=chosen.score[k]);
+  document.querySelectorAll('.q-opt')[idx].classList.add('correct');
+  dotsEl[currentQ].classList.add('done-correct');
+  document.getElementById('btn-next').classList.add('show');
+}
+function nextQuestion(){currentQ++; currentQ>=questions.length?showResult():renderQuestion();}
+function showResult(){
+  const top=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b); const res=results[top];
+  document.getElementById('quiz-body').style.display='none'; document.getElementById('quiz-result').style.display='block';
+  document.getElementById('r-emoji').textContent=res.emoji; document.getElementById('r-title').textContent=res.title; document.getElementById('r-desc').textContent=res.desc;
+  const badge=document.getElementById('r-badge'); badge.textContent=res.badge; badge.style.cssText=`background:${res.color}22;color:${res.color};border:1px solid ${res.color}44;border-radius:30px;font-size:13px;font-weight:600;padding:8px 20px;display:inline-block;`;
+  document.getElementById('btn-next').classList.remove('show'); document.getElementById('btn-restart').classList.add('show');
+  document.getElementById('q-counter').textContent='🎉 النتيجة'; document.getElementById('progress-fill').style.width='100%';
+}
+function restartQuiz(){currentQ=0;scores={art:0,science:0,math:0,creative:0};answered=false;dotsEl.forEach(d=>{d.className='s-dot';});document.getElementById('btn-restart').classList.remove('show');renderQuestion();}
+renderQuestion();
+</script>
 </body>
 </html>
