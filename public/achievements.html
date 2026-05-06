@@ -3,59 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الإنجازات · موهبة والصحة</title>
+<title>معرض الإنجازات · موهبة والصحة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{--p:#5b2d8e;--p2:#7b3fb5;--p3:#9b5fd4;--p4:#c4a0e8;--pl:#f0e8fa;--pp:#faf5ff;--g:#c8860a;--g2:#e6a020;--g3:#f5c842;--gl:#fff8e6;--dark:#2a1545;--darker:#180d2e;--border:#e8dff5;--tx:#1a0f2e;--tx2:#5a4070;}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--pp);color:var(--tx);font-size:15px;}
+:root{
+  --p:#5b2d8e;--p2:#7b3fb5;--p3:#9b5fd4;--p4:#c4a0e8;--pl:#f0e8fa;--pp:#faf5ff;
+  --g:#c8860a;--g2:#e6a020;--g3:#f5c842;--gl:#fff8e6;
+  --dark:#2a1545;--darker:#180d2e;--border:#e8dff5;--tx:#1a0f2e;--tx2:#5a4070;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;background:var(--pp);color:var(--tx);font-size:15px;overflow-x:hidden;}
 nav{background:rgba(42,21,69,0.96);backdrop-filter:blur(12px);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,0.07);}
 .logo{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;}
-.logo-icon{width:40px;height:40px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.logo-icon{width:40px;height:40px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .logo-text .main{font-size:16px;font-weight:700;display:block;}
 .logo-text .sub{font-size:10px;opacity:0.65;display:block;}
-.nav-links{display:flex;gap:4px;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
 .nav-links a{color:rgba(255,255,255,0.8);padding:8px 18px;border-radius:24px;font-size:13px;text-decoration:none;transition:all 0.2s;}
 .nav-links a:hover{background:rgba(255,255,255,0.12);color:white;}
 .nav-links a.active{background:var(--p3);color:white;}
-.hero{background:linear-gradient(145deg,var(--darker),#3d1a6e 50%,var(--p2));padding:60px 24px 48px;text-align:center;color:white;position:relative;overflow:hidden;}
+
+.hero{background:linear-gradient(145deg,var(--darker),#3d1a6e 50%,var(--p2));padding:56px 24px 46px;text-align:center;color:white;position:relative;overflow:hidden;}
 .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:30px;padding:6px 20px;font-size:12px;margin-bottom:18px;}
-.hero h1{font-size:38px;font-weight:800;margin-bottom:12px;line-height:1.3;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:30px;padding:6px 20px;font-size:12px;margin-bottom:18px;position:relative;z-index:1;}
+.hero h1{font-size:38px;font-weight:800;margin-bottom:12px;line-height:1.3;position:relative;z-index:1;}
 .accent{color:var(--g3);}
-.hero p{font-size:15px;opacity:0.85;line-height:2;max-width:540px;margin:0 auto;}
-.container{max-width:900px;margin:0 auto;padding:48px 24px;}
-.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:32px;}
-.sec-tag{background:var(--pl);color:var(--p2);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;}
+.hero p{font-size:15px;opacity:0.85;line-height:2;max-width:620px;margin:0 auto;position:relative;z-index:1;}
+
+.container{max-width:1100px;margin:0 auto;padding:44px 24px;}
+.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.sec-tag{background:var(--pl);color:var(--p2);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap;}
 .sec-title{font-size:24px;font-weight:800;color:var(--tx);}
-.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
-.ach-card{background:white;border-radius:22px;overflow:hidden;border:1px solid var(--border);transition:all 0.28s cubic-bezier(0.34,1.56,0.64,1);}
-.ach-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 48px rgba(91,45,142,0.14);}
-.ach-img-wrap{width:100%;height:190px;overflow:hidden;background:var(--pl);}
-.ach-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;}
-.ach-card:hover .ach-img-wrap img{transform:scale(1.04);}
-.ach-placeholder{width:100%;height:190px;background:linear-gradient(135deg,var(--pl),#e8d5f8);display:flex;align-items:center;justify-content:center;font-size:56px;}
-.ach-body{padding:18px 18px 20px;}
-.badge{display:inline-block;font-size:10px;padding:4px 12px;border-radius:20px;margin-bottom:10px;font-weight:700;}
-.bp{background:var(--pl);color:var(--p);}
-.bg{background:var(--gl);color:var(--g);}
-.bq{background:#e8f5e9;color:#1b5e20;}
-.ach-body h4{font-size:15px;font-weight:800;margin-bottom:7px;color:var(--tx);line-height:1.35;}
-.ach-body p{font-size:12px;color:var(--tx2);line-height:1.85;}
-.ach-card.featured{grid-column:span 2;}
-.ach-card.featured .ach-img-wrap{height:260px;}
-@media(max-width:640px){.ach-card.featured{grid-column:span 1;}.ach-card.featured .ach-img-wrap{height:190px;}}
-.stats-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px;}
-.stat-pill{background:white;border:1px solid var(--border);border-radius:50px;padding:10px 20px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx);flex:1;min-width:150px;transition:all 0.2s;}
-.stat-pill:hover{border-color:var(--p3);background:var(--pl);}
-.stat-pill .sp-num{font-size:18px;font-weight:800;color:var(--p);}
+
+.gallery-stage{background:white;border:1px solid var(--border);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(91,45,142,.12);margin-bottom:40px;}
+.slider-main{display:grid;grid-template-columns:1.22fr .88fr;min-height:470px;}
+.slide-image{position:relative;background:linear-gradient(135deg,var(--pl),#fff);overflow:hidden;}
+.slide-image img{width:100%;height:100%;min-height:470px;object-fit:cover;display:block;transition:opacity .25s ease, transform .45s ease;}
+.slide-image::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,13,46,.04),rgba(24,13,46,.22));pointer-events:none;}
+.slide-content{padding:42px 36px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 90% 10%,rgba(155,95,212,.13),transparent 34%),linear-gradient(135deg,#fff,var(--pp));}
+.slide-kicker{width:max-content;background:var(--pl);color:var(--p2);border:1px solid var(--border);padding:6px 16px;border-radius:24px;font-size:12px;font-weight:800;margin-bottom:18px;}
+.slide-title{font-size:30px;font-weight:900;color:var(--dark);line-height:1.45;margin-bottom:16px;}
+.slide-desc{font-size:14px;color:var(--tx2);line-height:2.05;margin-bottom:24px;}
+.slide-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.meta-chip{background:white;border:1px solid var(--border);color:var(--p);font-size:11px;font-weight:800;padding:7px 13px;border-radius:22px;}
+.slider-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.nav-btn{min-width:92px;height:44px;padding:0 20px;border-radius:24px;border:none;background:var(--p);color:white;font-size:14px;font-family:inherit;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover{background:var(--p2);transform:translateY(-2px);}
+.counter{color:var(--tx2);font-size:12px;font-weight:700;padding:0 8px;}
+
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px;background:linear-gradient(135deg,var(--darker),var(--dark));}
+.thumb{border:2px solid transparent;border-radius:16px;overflow:hidden;height:95px;cursor:pointer;opacity:.62;transition:all .2s;background:var(--pl);}
+.thumb:hover{opacity:.9;transform:translateY(-2px);}
+.thumb.active{opacity:1;border-color:var(--g2);box-shadow:0 0 0 3px rgba(230,160,32,.2);}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.note-card{background:white;border:1px solid var(--border);border-radius:22px;padding:24px 26px;margin-bottom:36px;box-shadow:0 10px 28px rgba(91,45,142,.06);}
+.note-card h3{font-size:18px;font-weight:900;color:var(--p);margin-bottom:10px;}
+.note-card p{font-size:13px;color:var(--tx2);line-height:2;}
+
+.video-gallery-stage{background:white;border:1px solid var(--border);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(91,45,142,.12);margin-bottom:26px;}
+.video-frame-box{background:linear-gradient(135deg,var(--darker),var(--dark));padding:18px;}
+.video-frame-box video{width:100%;height:520px;background:#000;border-radius:22px;display:block;object-fit:contain;}
+.video-info{padding:28px 30px 24px;background:radial-gradient(circle at 90% 10%,rgba(155,95,212,.12),transparent 34%),linear-gradient(135deg,#fff,var(--pp));}
+.video-kicker{display:inline-block;background:var(--pl);color:var(--p2);border:1px solid var(--border);padding:5px 15px;border-radius:22px;font-size:12px;font-weight:800;margin-bottom:12px;}
+.video-title{font-size:23px;font-weight:900;color:var(--dark);line-height:1.55;margin-bottom:10px;}
+.video-desc{font-size:13px;color:var(--tx2);line-height:2;margin-bottom:18px;}
+.video-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.video-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:linear-gradient(135deg,var(--darker),var(--dark));}
+.video-thumb{border:2px solid transparent;border-radius:16px;overflow:hidden;height:110px;cursor:pointer;opacity:.68;transition:all .2s;background:#1b102f;color:white;font-family:inherit;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;}
+.video-thumb:hover{opacity:.92;transform:translateY(-2px);}
+.video-thumb.active{opacity:1;border-color:var(--g2);box-shadow:0 0 0 3px rgba(230,160,32,.2);}
+.video-thumb span{font-size:28px;display:block;margin-bottom:6px;}
+
 footer{background:var(--darker);color:rgba(255,255,255,0.6);text-align:center;padding:24px;font-size:12px;border-top:1px solid rgba(255,255,255,0.06);}
 footer span{color:var(--g2);}
-footer .f-links{display:flex;justify-content:center;gap:20px;margin-bottom:10px;}
+footer .f-links{display:flex;justify-content:center;gap:20px;margin-bottom:10px;flex-wrap:wrap;}
 footer .f-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:12px;}
 footer .f-links a:hover{color:var(--g2);}
+
+@media(max-width:850px){
+  .slider-main{grid-template-columns:1fr;}
+  .slide-image img{min-height:330px;height:330px;}
+  .slide-content{padding:28px 22px;}
+  .slide-title{font-size:24px;}
+  .thumbs{grid-template-columns:repeat(2,1fr);}
+  .video-thumbs{grid-template-columns:1fr;}
+  .video-frame-box video{height:420px;}
+}
+@media(max-width:640px){
+  nav{padding:10px 14px;align-items:flex-start;gap:12px;flex-direction:column;}
+  .nav-links{width:100%;justify-content:center;flex-wrap:wrap;}
+  .hero h1{font-size:29px;}
+  .container{padding:34px 16px;}
+  .gallery-stage,.video-gallery-stage{border-radius:22px;}
+  .slide-image img{height:280px;min-height:280px;}
+  .thumb{height:78px;}
+  .video-frame-box video{height:300px;}
+}
 </style>
 </head>
 <body>
+
 <nav>
   <a href="index.html" class="logo">
     <div class="logo-icon"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5b2d8e"/><path d="M20 7C13 7 8 13 8 19C8 26 14 32 20 36C26 32 32 26 32 19C32 13 27 7 20 7Z" fill="#c8860a"/><circle cx="20" cy="18" r="5" fill="white"/></svg></div>
@@ -69,55 +117,74 @@ footer .f-links a:hover{color:var(--g2);}
 </nav>
 
 <div class="hero">
-  <div class="hero-badge">🏆 إنجازات طالباتنا · 1447هـ</div>
-  <h1>أصوات صامتة..<br><span class="accent">إبداعات صاخبة</span></h1>
-  <p>كلّ لوحة رسمتها يدٌ صغيرة تحمل حلماً كبيراً،<br>وكلّ اختراع وُلد من عقلٍ لا يعرف المستحيل.</p>
+  <div class="hero-badge">🖼️ معرض إنجازات طالباتنا · 1447هـ</div>
+  <h1>معرض الإنجازات<br><span class="accent">ورش ومبادرات موهبة</span></h1>
+  <p>توثيق بصري لورش الموهبة، حيث تتحول الأفكار إلى أثر، وتجد كل موهبة مساحة لتنمو وتزهر.</p>
 </div>
 
 <div class="container">
-  <div class="stats-row">
-    <div class="stat-pill"><span class="sp-num">٩</span> طالبة موهوبة هذا العام</div>
-    <div class="stat-pill"><span class="sp-num">٣</span> ورش تفعيل متخصصة</div>
-    <div class="stat-pill"><span class="sp-num">٥+</span> مجالات موهبة متنوعة</div>
-    <div class="stat-pill"><span class="sp-num">١</span> موهوبة استثنائية</div>
-  </div>
   <div class="sec-header">
-    <span class="sec-tag">إنجازات 1447هـ</span>
-    <h2 class="sec-title">إنجازاتنا هذا العام</h2>
+    <span class="sec-tag">المعرض</span>
+    <h2 class="sec-title">معرض الصور</h2>
   </div>
-  <div class="ach-grid">
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/calligraphy.jpg" alt="موهبة الخط العربي"></div>
-      <div class="ach-body"><span class="badge bp">موهبة الخط العربي</span><h4>حروفٌ ترسم الروح</h4><p>طالبة من الصف الأول متوسط أمسكت بالقلم فكتبت ما يعجز عنه الكثيرون — الخط العربي كما لم تره من قبل</p></div>
+
+  <div class="gallery-stage">
+    <div class="slider-main">
+      <div class="slide-image">
+        <img id="mainImage" src="images/1.jpeg" alt="أصوات صامتة.. إبداعات صاخبة">
+      </div>
+      <div class="slide-content">
+        <div class="slide-kicker" id="slideKicker">الصورة ١</div>
+        <h2 class="slide-title" id="slideTitle">أصوات صامتة.. إبداعات صاخبة</h2>
+        <p class="slide-desc" id="slideDesc">توثيق لورشة أصوات صامتة.. إبداعات صاخبة، وهي ورشة موجهة لدعم وتمكين فئة الصم والبكم، والتأكيد على أن الموهبة لا ترتبط بالصوت، بل بالإيمان بالقدرة ومنح الفرصة.</p>
+        <div class="slide-meta">
+          <span class="meta-chip" id="slideCategory">ورشة تمكين ومواهب</span>
+          <span class="meta-chip">إعداد منصة الموهبة الثانوية</span>
+          <span class="meta-chip">1447هـ</span>
+        </div>
+        <div class="slider-actions">
+          <button class="nav-btn" onclick="prevSlide()" aria-label="السابق">السابق</button>
+          <button class="nav-btn" onclick="nextSlide()" aria-label="التالي">التالي</button>
+          <span class="counter" id="slideCounter">١ / ١١</span>
+        </div>
+      </div>
     </div>
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/drawing-realistic.jpg" alt="لوحة واقعية"></div>
-      <div class="ach-body"><span class="badge bg">موهبة الرسم</span><h4>لوحة واقعية تأخذ الأنفاس</h4><p>ريشة لم تتعلم في معهد، لكنها رسمت ما يعجز عنه الكبار — هكذا تتكلم الموهبة الحقيقية</p></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+<div class="sec-header">
+    <span class="sec-tag">الابتكارات</span>
+    <h2 class="sec-title">ابتكاراتنا</h2>
+  </div>
+
+  <div class="note-card">
+    <h3>عن ابتكاراتنا</h3>
+    <p>
+      تعرض هذه الفيديوهات جانبًا من ابتكارات الطالبات في إعادة التدوير والإنتاج البيئي، حيث تحولت الخامات البسيطة
+      إلى أفكار عملية ومشاريع إبداعية. جاءت هذه المشاركات بإشراف الأستاذة هناء، وبالتنسيق مع منسقة موهبة
+      الأستاذة سهى سالم الحبيشي، دعمًا لروح الابتكار وحب التجربة لدى الطالبات.
+    </p>
+  </div>
+
+  <div class="video-gallery-stage">
+    <div class="video-frame-box">
+      <video id="mainVideo" controls playsinline preload="metadata">
+        <source id="mainVideoSource" src="images/11.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
     </div>
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/drawing-heritage.jpg" alt="لوحة تراثية"></div>
-      <div class="ach-body"><span class="badge bg">موهبة الرسم</span><h4>لوحة تراثية من القلب</h4><p>من أعماق الهوية السعودية نبعت هذه اللوحة — موهبة تحتضن التراث وترسمه بألوان الحاضر</p></div>
+
+    <div class="video-info">
+      <span class="video-kicker" id="videoKicker">الابتكار ١</span>
+      <h2 class="video-title" id="videoTitle">ابتكار في طاقة الرياح</h2>
+      <p class="video-desc" id="videoDesc">ابتكار نفذته الطالبة لينا محمد خليل في مجال طاقة الرياح، بإشراف المعلمة الأستاذة هناء، وبالتنسيق مع منسقة الموهبة الأستاذة سهى سالم الحبيشي.</p>
+      <div class="video-actions">
+        <button class="nav-btn" onclick="prevVideo()">السابق</button>
+        <button class="nav-btn" onclick="nextVideo()">التالي</button>
+        <span class="counter" id="videoCounter">١ / ٤</span>
+      </div>
     </div>
-    <div class="ach-card featured">
-      <div class="ach-img-wrap"><img src="images/workshop-deaf.jpg" alt="ورشة الصم والبكم"></div>
-      <div class="ach-body"><span class="badge bp">أصوات صامتة إبداعات صاخبة</span><h4>ورشة الصم والبكم</h4><p>حين تتكلم الأيدي بلغة الإبداع — ورشة توعوية لتمكين الطالبات الموهوبات ذوات الإعاقة السمعية، بمشاركة متخصصة في لغة الإشارة</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/creative-thinking.jpg" alt="ورشة التفكير الإبداعي"></div>
-      <div class="ach-body"><span class="badge bq">ورشة التفكير الإبداعي</span><h4>برنامج أموطة خطوة بخطوتي</h4><p>تعلّمنا أن الإبداع ليس موهبة تُولد معك — بل مهارة تُزرع وتُسقى يوماً بعد يوم حتى تزهر</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/science-quiz.jpg" alt="تحدي العلوم"></div>
-      <div class="ach-body"><span class="badge bq">موهبة العلوم</span><h4>تحدي العلوم — الذكاء يتنافس</h4><p>أسئلة أشعلت المنافسة وأضاءت العقول — لأن العلم ليس حفظاً بل شغفٌ لا ينطفئ</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-img-wrap"><img src="images/battery-car.jpg" alt="سيارة بالبطارية"></div>
-      <div class="ach-body"><span class="badge bq">موهبة الاختراع</span><h4>سيارة تتحرك بالبطارية</h4><p>بيدين صغيرتين صنعت ما رأيناه في مختبرات العلماء — مخترعة المستقبل بدأت رحلتها هنا</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-placeholder">🏅</div>
-      <div class="ach-body"><span class="badge bp">نتائج مقياس الموهبة</span><h4>تسعٌ أضأن سماء ينبع</h4><p>تسع طالبات أثبتن للعالم أن الموهبة لا تعرف حدوداً — من موهوبة استثنائية إلى واعدات ينتظرهن المجد</p></div>
-    </div>
+
+    <div class="video-thumbs" id="videoThumbs"></div>
   </div>
 </div>
 
@@ -125,5 +192,171 @@ footer .f-links a:hover{color:var(--g2);}
   <div class="f-links"><a href="index.html">الرئيسية</a><a href="achievements.html">الإنجازات</a><a href="about.html">عني</a><a href="https://www.mawhiba.sa" target="_blank">موهبة</a></div>
   © 1447 هـ · برنامج الصحة في المدارس · <span>مؤسسة موهبة</span> · محافظة ينبع · إعداد: أ. سهى سالم الحبيشي
 </footer>
+
+<script>
+const slides = [
+  {
+    image:'images/1.jpeg',
+    title:'أصوات صامتة.. إبداعات صاخبة',
+    desc:'توثيق لورشة أصوات صامتة.. إبداعات صاخبة، وهي ورشة موجهة لدعم وتمكين فئة الصم والبكم، والتأكيد على أن الموهبة لا ترتبط بالصوت، بل بالإيمان بالقدرة ومنح الفرصة.',
+    category:'ورشة تمكين ومواهب'
+  },
+  {
+    image:'images/2.jpeg',
+    title:'الموهبة لغة يفهمها الجميع',
+    desc:'تجسّد هذه اللقطة رسالة الورشة في أن الإبداع يستطيع أن يتحدث بطرق متعددة، وأن الطالبات من فئة الصم والبكم يمتلكن طاقات تستحق الاكتشاف والرعاية.',
+    category:'رسالة الورشة'
+  },
+  {
+    image:'images/3.jpeg',
+    title:'مساحة آمنة للتعبير والإبداع',
+    desc:'ضمن فعاليات الورشة، تم تسليط الضوء على أهمية توفير بيئة مدرسية داعمة تمنح الطالبات فرصة التعبير عن قدراتهن ومهاراتهن بثقة واعتزاز.',
+    category:'بيئة داعمة'
+  },
+  {
+    image:'images/4.jpeg',
+    title:'حين يصبح الصمت إبداعًا',
+    desc:'تختصر هذه الصورة أثر الورشة ورسالتها: قد يكون الصوت صامتًا، لكن الإبداع حاضر وصاخب حين يجد من يؤمن به ويمنحه مساحة للظهور.',
+    category:'أثر الورشة'
+  },
+  {
+    image:'images/5.jpeg',
+    title:'ورشة التفكير الإبداعي: الشجرة بدايتها بذرة',
+    desc:'بداية توثيق ورشة التفكير الإبداعي من إعداد الأستاذة سهى سالم الحبيشي، والتي ركزت على أن كل فكرة عظيمة تبدأ كبذرة صغيرة تحتاج إلى رعاية وتشجيع حتى تنمو وتثمر.',
+    category:'ورشة التفكير الإبداعي'
+  },
+  {
+    image:'images/6.jpeg',
+    title:'غرس الفكرة وتحويلها إلى إبداع',
+    desc:'لقطة من فعاليات ورشة التفكير الإبداعي، حيث تعلّمت الطالبات كيف تتحول الفكرة البسيطة إلى مشروع أو إنجاز عندما تجد التخطيط، الخيال، والثقة بالقدرة على الابتكار.',
+    category:'الشجرة بدايتها بذرة'
+  },
+  {
+    image:'images/7.jpeg',
+    title:'من بذرة التفكير إلى ثمرة الإنجاز',
+    desc:'توثيق لشواهد ورشة التفكير الإبداعي، التي هدفت إلى تنمية مهارات الطالبات في توليد الأفكار، طرح الحلول، والتعبير عن الإبداع بأساليب متنوعة.',
+    category:'شواهد الورشة'
+  },
+  {
+    image:'images/8.jpeg',
+    title:'موهبة الخط العربي',
+    desc:'فعالية تهدف إلى تنمية موهبة الخط العربي لدى الطالبات، من إعداد سناء فيصل، لإبراز جمال الحرف العربي وصقل مهارات الطالبات في الكتابة الفنية المتقنة.',
+    category:'موهبة الخط'
+  },
+  {
+    image:'images/9.jpeg',
+    title:'رسومات طالبات مبدعات',
+    desc:'مشاركة فنية لطالبات مبدعات عبّرن من خلال الرسم عن خيالهن وحسّهن الجمالي، في مساحة تشجع الموهبة الفنية وتمنحها فرصة للظهور.',
+    category:'مشاركات فنية'
+  },
+  {
+    image:'images/10.jpeg',
+    title:'إبداعات طالباتنا بالرسم',
+    desc:'لوحة من رسومات الطالبات الموهوبات، تعكس قدرة جميلة على التعبير بالألوان والخطوط، وتؤكد أن الفن نافذة من نوافذ اكتشاف الموهبة ورعايتها.',
+    category:'رسومات الطالبات'
+  },
+  {
+    image:'images/11.jpeg',
+    title:'سيارة تتحرك بالبطارية',
+    desc:'ابتكار مبدع لطالبة موهوبة صممت نموذج سيارة تتحرك بالبطارية، بإشراف الأستاذة هناء، ليكون مثالًا على تحويل الفكرة البسيطة إلى تجربة عملية ملهمة.',
+    category:'الابتكار والاختراع'
+  }
+]
+
+const videos = [
+  {
+    src:'images/11.mp4',
+    title:'ابتكار في طاقة الرياح',
+    desc:'ابتكار نفذته الطالبة لينا محمد خليل في مجال طاقة الرياح، بإشراف المعلمة الأستاذة هناء، وبالتنسيق مع منسقة الموهبة الأستاذة سهى سالم الحبيشي.'
+  },
+  {
+    src:'images/22.mp4',
+    title:'تجربة باسكال',
+    desc:'تجربة علمية حول مبدأ باسكال، قدمتها الطالبة عائشة عبدالله بإشراف المعلمة الأستاذة هناء، وبالتنسيق مع منسقة الموهبة الأستاذة سهى سالم الحبيشي، في تطبيق عملي يربط المفهوم العلمي بالتجربة والمشاهدة.'
+  },
+  {
+    src:'images/33.mp4',
+    title:'تطبيقات على مبدأ باسكال',
+    desc:'تطبيقات على مبدأ باسكال نفذتها الطالبة جنى السيد بإشراف الأستاذة هناء، وبالتنسيق مع منسقة الموهبة الأستاذة سهى سالم الحبيشي، ضمن توظيف المفاهيم العلمية في تجربة عملية واضحة ومبسطة.'
+  },
+  {
+    src:'images/44.MP4',
+    title:'مدينة إبداعية من تصميم الطالبات',
+    desc:'إبداع طالبتين في ابتكار مدينة تحمل فكرة جميلة ومختلفة، تجمع بين الخيال والتنفيذ العملي في نموذج مبتكر. تم تنفيذ هذا العمل بإشراف المعلمة أمل الجهني.'
+  }
+];
+
+let currentSlide = 0;
+let currentVideo = 0;
+
+function toArabicNum(n){return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);}
+
+function renderSlide(index){
+  currentSlide = index;
+  const s = slides[index];
+  const img = document.getElementById('mainImage');
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = s.image;
+    img.alt = s.title;
+    img.style.opacity = '1';
+  }, 120);
+  document.getElementById('slideKicker').textContent = 'الصورة ' + toArabicNum(index + 1);
+  document.getElementById('slideTitle').textContent = s.title;
+  document.getElementById('slideDesc').textContent = s.desc;
+  document.getElementById('slideCategory').textContent = s.category;
+  document.getElementById('slideCounter').textContent = toArabicNum(index + 1) + ' / ' + toArabicNum(slides.length);
+  document.querySelectorAll('.thumb').forEach((thumb, i) => thumb.classList.toggle('active', i === index));
+}
+function nextSlide(){ renderSlide((currentSlide + 1) % slides.length); }
+function prevSlide(){ renderSlide((currentSlide - 1 + slides.length) % slides.length); }
+
+function buildThumbs(){
+  const thumbs = document.getElementById('thumbs');
+  thumbs.innerHTML = '';
+  slides.forEach((s, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'thumb' + (index === 0 ? ' active' : '');
+    btn.onclick = () => renderSlide(index);
+    btn.innerHTML = `<img src="${s.image}" alt="${s.title}">`;
+    thumbs.appendChild(btn);
+  });
+}
+
+function renderVideo(index){
+  currentVideo = index;
+  const v = videos[index];
+  const video = document.getElementById('mainVideo');
+  const source = document.getElementById('mainVideoSource');
+  video.pause();
+  source.src = v.src;
+  video.load();
+  document.getElementById('videoKicker').textContent = 'الابتكار ' + toArabicNum(index + 1);
+  document.getElementById('videoTitle').textContent = v.title;
+  document.getElementById('videoDesc').textContent = v.desc;
+  document.getElementById('videoCounter').textContent = toArabicNum(index + 1) + ' / ' + toArabicNum(videos.length);
+  document.querySelectorAll('.video-thumb').forEach((thumb, i) => thumb.classList.toggle('active', i === index));
+}
+function nextVideo(){ renderVideo((currentVideo + 1) % videos.length); }
+function prevVideo(){ renderVideo((currentVideo - 1 + videos.length) % videos.length); }
+
+function buildVideoThumbs(){
+  const thumbs = document.getElementById('videoThumbs');
+  thumbs.innerHTML = '';
+  videos.forEach((v, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'video-thumb' + (index === 0 ? ' active' : '');
+    btn.onclick = () => renderVideo(index);
+    btn.innerHTML = `<div><span>▶</span>${v.title}</div>`;
+    thumbs.appendChild(btn);
+  });
+}
+
+buildThumbs();
+renderSlide(0);
+buildVideoThumbs();
+renderVideo(0);
+</script>
+
 </body>
 </html>
